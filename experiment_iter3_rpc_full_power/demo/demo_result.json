@@ -1,0 +1,13 @@
+{
+  "id": "exp_id1_it3__claude-sonnet-4-6",
+  "type": "code",
+  "title": "RPC Full-Power Spearman \u03c1 Falsification Test (n=30)",
+  "summary": "Demo notebook for the RPC Full-Power Spearman \u03c1 Falsification Test across all 30 RelBench tasks. Demonstrates MI-weighted max-bottleneck-path percolation scoring via NetworkX MST, Spearman \u03c1 correlation analysis with bootstrap 95% CIs (n=2000), Kendall \u03c4, and per-task-type breakdowns. Loads pre-computed RPC scores (data-driven MI percolation, structural 1/hub_degree, schema depth, hub degree) and RelGNN relative gains from mini_demo_data.json (30 examples). Reproduces the full falsification analysis: \u03c1=-0.025 for data-driven MI percolation vs. \u03c1=+0.246 for schema depth (best predictor). Verdict: DISCONFIRMED \u2014 no predictor reaches \u03c1\u22650.60. Includes 4-panel visualization (scatter plots + bar chart with CIs) and formatted results table. Runs in ~76 seconds.",
+  "original_path": "/ai-inventor/aii_pipeline/runs/run__20260305_034133/3_invention_loop/iter_3/gen_art/exp_id1_it3__claude-sonnet-4-6",
+  "demo_path": "/ai-inventor/aii_pipeline/runs/run__20260305_034133/4_gen_paper_repo/exp_id1_it3__claude-sonnet-4-6",
+  "out_expected_files": {
+    "notebook": "code_demo.ipynb",
+    "mini_data_file": "mini_demo_data.json"
+  },
+  "notebook_path": "/ai-inventor/aii_pipeline/runs/run__20260305_034133/4_gen_paper_repo/exp_id1_it3__claude-sonnet-4-6/method_code_demo.ipynb"
+}

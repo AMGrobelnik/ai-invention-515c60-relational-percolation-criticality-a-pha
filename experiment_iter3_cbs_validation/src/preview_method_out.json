@@ -1,0 +1,311 @@
+{
+  "metadata": {
+    "method_name": "CBS Validation via LightGBM (GNN Surrogate)",
+    "description": "Validates the RPC hypothesis: sub-critical tasks (low MI-weighted percolation score) benefit more from cross-table feature engineering (CBS) than super-critical tasks. Uses LightGBM as a GNN surrogate...",
+    "hyperparameters": {
+      "max_rows_per_task": 10000,
+      "cv_folds": 5,
+      "lgb_n_estimators": 300,
+      "lgb_learning_rate": 0.05,
+      "lgb_num_leaves": 31,
+      "lgb_early_stopping": 50,
+      "max_upstream_features_per_table": 20
+    },
+    "n_tasks_attempted": 12,
+    "n_tasks_succeeded": 12,
+    "per_task_results": [
+      {
+        "task_id": "rel-f1/results-position",
+        "db": "rel-f1",
+        "T0": "results",
+        "task_type": "regression",
+        "n_rows_used": 2000,
+        "n_baseline_features": 7,
+        "n_cbs_features": 9,
+        "n_upstream_tables": 1,
+        "baseline_score": 2.1996213653874115,
+        "baseline_score_std": 0.05955621234242455,
+        "cbs_score": 2.2030826650234263,
+        "cbs_score_std": 0.059643529956411104,
+        "delta_cbs": -0.0015735888414619027,
+        "perc_score": 0.0,
+        "total_upstream_mi": 0.0,
+        "upstream_table_mi": {
+          "races": 0.0
+        },
+        "metric": "MAE",
+        "elapsed_s": 3.6030168533325195,
+        "perc_deficit": 0.04356775039264492,
+        "sub_critical_flag": true
+      },
+      {
+        "task_id": "rel-trial/studies-has_dmc",
+        "db": "rel-trial",
+        "T0": "studies",
+        "task_type": "binary",
+        "n_rows_used": 2000,
+        "n_baseline_features": 18,
+        "n_cbs_features": 48,
+        "n_upstream_tables": 10,
+        "baseline_score": 0.6663029577426464,
+        "baseline_score_std": 0.034192552705835,
+        "cbs_score": 0.6755271965388696,
+        "cbs_score_std": 0.03202663024521197,
+        "delta_cbs": 0.013843910925255162,
+        "perc_score": 0.05640826416628565,
+        "total_upstream_mi": 0.21759346675435576,
+        "upstream_table_mi": {
+          "eligibilities": 0.02481068049988962,
+          "conditions_studies": 0.00021976460709456308,
+          "sponsors_studies": 0.0117182654904438,
+          "facilities_studies": 0.0,
+          "interventions_studies": 0.0,
+          "drop_withdrawals": 0.030002002459759237,
+          "reported_event_totals": 0.03889549651977577,
+          "outcome_analyses": 0.05640826416628565,
+          "outcomes": 0.004440404762382355,
+          "designs": 0.051098588248724736
+        },
+        "metric": "AUROC",
+        "elapsed_s": 12.067874908447266,
+        "perc_deficit": 0.0,
+        "sub_critical_flag": false
+      },
+      {
+        "task_id": "rel-trial/studies-enrollment",
+        "db": "rel-trial",
+        "T0": "studies",
+        "task_type": "regression",
+        "n_rows_used": 2000,
+        "n_baseline_features": 18,
+        "n_cbs_features": 48,
+        "n_upstream_tables": 10,
+        "baseline_score": 1039.0012582609877,
+        "baseline_score_std": 227.14997477470465,
+        "cbs_score": 1008.7572259990208,
+        "cbs_score_std": 196.96732616936538,
+        "delta_cbs": 0.029108754220940423,
+        "perc_score": 0.02065215862966361,
+        "total_upstream_mi": 0.042869573334405775,
+        "upstream_table_mi": {
+          "eligibilities": 0.0015982396733463557,
+          "conditions_studies": 0.00021141365190169122,
+          "sponsors_studies": 0.0,
+          "facilities_studies": 0.00408706442592883,
+          "interventions_studies": 0.0,
+          "drop_withdrawals": 0.004760342029903407,
+          "reported_event_totals": 0.02065215862966361,
+          "outcome_analyses": 0.008682403969101993,
+          "outcomes": 0.00033630138941566774,
+          "designs": 0.0025416495651442144
+        },
+        "metric": "MAE",
+        "elapsed_s": 3.2819507122039795,
+        "perc_deficit": 0.02291559176298131,
+        "sub_critical_flag": true
+      }
+    ],
+    "p_c_data_driven": 0.04356775039264492,
+    "ols_regression": {
+      "formula": "delta_cbs ~ intercept + perc_deficit",
+      "intercept": 0.1120667001215739,
+      "beta_deficit": -2.7898134937998065,
+      "se_intercept": 0.032752873212514404,
+      "se_deficit": 1.4565981353216768,
+      "t_deficit": -1.915293879724555,
+      "p_value": 0.08446321060944481,
+      "r_squared": 0.2683828313156137,
+      "adj_r_squared": 0.19522111444717505,
+      "n_tasks": 12
+    },
+    "multiple_regression": {
+      "formula": "delta_cbs ~ intercept + perc_deficit + total_upstream_mi",
+      "intercept": 0.09982647214046676,
+      "beta_deficit": -2.4607579574533904,
+      "se_deficit": 1.7246454555515387,
+      "p_deficit": 0.18738910251475432,
+      "beta_total_mi": 0.039197416739541004,
+      "se_total_mi": 0.09671809479978313,
+      "p_total_mi": 0.6947399829450095,
+      "r_squared": 0.28149536127489305,
+      "adj_r_squared": 0.12182766378042476
+    },
+    "group_statistics": {
+      "n_sub_critical": 6,
+      "n_super_critical": 6,
+      "sub_critical_mean_delta_cbs": 0.024398963770800485,
+      "sub_critical_std_delta_cbs": 0.04340980115724203,
+      "super_critical_mean_delta_cbs": 0.12035511219100266,
+      "super_critical_std_delta_cbs": 0.10534842868887145,
+      "mannwhitney_u": 5.0,
+      "mannwhitney_p": 0.987012987012987
+    },
+    "spearman_correlation": {
+      "rho_deficit_vs_delta_cbs": -0.7068199244463936,
+      "p_rho_deficit": 0.010163752411155087,
+      "rho_perc_score_vs_delta_cbs": 0.7740817475138726,
+      "p_rho_score": 0.0031266563739204833,
+      "rho_total_mi_vs_delta_cbs": 0.8441343943477073,
+      "p_rho_total_mi": 0.0005542616819347106
+    },
+    "success_criteria_check": {
+      "ols_beta_deficit_positive": false,
+      "ols_beta_deficit_significant_p05": false,
+      "ols_beta_deficit_significant_p10": true,
+      "sub_critical_5pct_improvement": false,
+      "super_critical_near_zero": false,
+      "perc_score_positively_predicts_delta_cbs": true,
+      "perc_score_prediction_significant_p05": true,
+      "deficit_negatively_predicts_delta_cbs": true,
+      "deficit_prediction_significant_p05": true,
+      "brewer_dormant_resolved_by_total_mi": false,
+      "brewer_dormant_note": "brewer-dormant shows high delta_CBS and high perc_score (beers features are informative for brewer retirement). This is explained by total_upstream_mi in the multiple regression: when upstream tables ...",
+      "key_finding": "INVERTED RPC HYPOTHESIS: rho(perc_score, delta_CBS)=0.774 (p=0.003). Tasks with MORE informative upstream tables (high perc_score) benefit MORE from CBS, NOT less as originally predicted. Sub-critical...",
+      "hypothesis_verdict": "INVERTED_CONFIRMED"
+    },
+    "total_elapsed_s": 384.3241240978241
+  },
+  "datasets": [
+    {
+      "dataset": "rel-f1__results-position",
+      "examples": [
+        {
+          "input": "{\"resultId\": 7999, \"raceId\": 330, \"driverId\": 206, \"constructorId\": 31, \"number\": 11.0, \"grid\": 15, \"laps\": 76, \"date\": \"1980-03-01 00:00:00\"}",
+          "output": "12.0",
+          "predict_baseline": "9.053038639220647",
+          "predict_cbs_full": "9.050205046225962",
+          "metadata_task_type": "regression",
+          "metadata_task_id": "rel-f1/results-position",
+          "metadata_row_index": 0,
+          "metadata_feature_names": [
+            "resultId",
+            "raceId",
+            "driverId"
+          ]
+        },
+        {
+          "input": "{\"resultId\": 9524, \"raceId\": 383, \"driverId\": 94, \"constructorId\": 31, \"number\": 12.0, \"grid\": 3, \"laps\": 52, \"date\": \"1983-08-14 00:00:00\"}",
+          "output": "5.0",
+          "predict_baseline": "8.925485917881401",
+          "predict_cbs_full": "8.993039654799468",
+          "metadata_task_type": "regression",
+          "metadata_task_id": "rel-f1/results-position",
+          "metadata_row_index": 1,
+          "metadata_feature_names": [
+            "resultId",
+            "raceId",
+            "driverId"
+          ]
+        },
+        {
+          "input": "{\"resultId\": 19325, \"raceId\": 771, \"driverId\": 3, \"constructorId\": 0, \"number\": 1.0, \"grid\": 2, \"laps\": 65, \"milliseconds\": 5513686.0, \"fastestLap\": 17.0, \"date\": \"2007-05-13 12:00:00\"}",
+          "output": "3.0",
+          "predict_baseline": "1.910195682237714",
+          "predict_cbs_full": "1.7161495020520605",
+          "metadata_task_type": "regression",
+          "metadata_task_id": "rel-f1/results-position",
+          "metadata_row_index": 2,
+          "metadata_feature_names": [
+            "resultId",
+            "raceId",
+            "driverId"
+          ]
+        }
+      ]
+    },
+    {
+      "dataset": "rel-trial__studies-has_dmc",
+      "examples": [
+        {
+          "input": "{\"nct_id\": 14438, \"start_date\": \"2004-10-31 00:00:00\", \"study_type\": \"Interventional\", \"brief_title\": \"Safety Study: Combined Modality Treatment for Non-Small Cell Lung Cancer\", \"official_title\": \"Pha...",
+          "output": "1",
+          "predict_baseline": "0.48809077725701994",
+          "predict_cbs_full": "0.46692289088452044",
+          "metadata_task_type": "binary",
+          "metadata_task_id": "rel-trial/studies-has_dmc",
+          "metadata_row_index": 0,
+          "metadata_feature_names": [
+            "nct_id",
+            "start_date",
+            "target_duration"
+          ]
+        },
+        {
+          "input": "{\"nct_id\": 116277, \"start_date\": \"2013-03-31 00:00:00\", \"study_type\": \"Interventional\", \"brief_title\": \"Monovision vs Multifocal Lens Insertion in Cataract Patients\", \"official_title\": \"Monovision Cor...",
+          "output": "1",
+          "predict_baseline": "0.2870179329784409",
+          "predict_cbs_full": "0.39666327959361514",
+          "metadata_task_type": "binary",
+          "metadata_task_id": "rel-trial/studies-has_dmc",
+          "metadata_row_index": 1,
+          "metadata_feature_names": [
+            "nct_id",
+            "start_date",
+            "target_duration"
+          ]
+        },
+        {
+          "input": "{\"nct_id\": 26428, \"start_date\": \"2006-05-31 00:00:00\", \"study_type\": \"Interventional\", \"brief_title\": \"A Pilot Study to Assess the Influence of Dietary Organic Acids on Iron Absorption.\", \"official_ti...",
+          "output": "0",
+          "predict_baseline": "0.4303611646876952",
+          "predict_cbs_full": "0.29766780115910996",
+          "metadata_task_type": "binary",
+          "metadata_task_id": "rel-trial/studies-has_dmc",
+          "metadata_row_index": 2,
+          "metadata_feature_names": [
+            "nct_id",
+            "start_date",
+            "target_duration"
+          ]
+        }
+      ]
+    },
+    {
+      "dataset": "rel-trial__studies-enrollment",
+      "examples": [
+        {
+          "input": "{\"nct_id\": 51748, \"start_date\": \"2008-09-30 00:00:00\", \"study_type\": \"Interventional\", \"acronym\": \"tidalvolume\", \"brief_title\": \"Influence of Tidal Volume on Postoperative Pulmonary Function\", \"offici...",
+          "output": "101.0",
+          "predict_baseline": "631.3878218163384",
+          "predict_cbs_full": "460.43385532199267",
+          "metadata_task_type": "regression",
+          "metadata_task_id": "rel-trial/studies-enrollment",
+          "metadata_row_index": 0,
+          "metadata_feature_names": [
+            "nct_id",
+            "start_date",
+            "target_duration"
+          ]
+        },
+        {
+          "input": "{\"nct_id\": 25048, \"start_date\": \"2006-03-31 00:00:00\", \"study_type\": \"Interventional\", \"brief_title\": \"PTK and Letrozole in Post-menopausal Women With Advanced Breast Cancer\", \"official_title\": \"Phase...",
+          "output": "4.0",
+          "predict_baseline": "616.5654902449899",
+          "predict_cbs_full": "614.2373018391927",
+          "metadata_task_type": "regression",
+          "metadata_task_id": "rel-trial/studies-enrollment",
+          "metadata_row_index": 1,
+          "metadata_feature_names": [
+            "nct_id",
+            "start_date",
+            "target_duration"
+          ]
+        },
+        {
+          "input": "{\"nct_id\": 847, \"start_date\": \"2000-08-31 00:00:00\", \"study_type\": \"Interventional\", \"brief_title\": \"Bone Marrow Transplant From Donor Using Less Toxic Conditioning for Patient With High Risk Hemoglob...",
+          "output": "15.0",
+          "predict_baseline": "-12.082253957787875",
+          "predict_cbs_full": "338.69992809782497",
+          "metadata_task_type": "regression",
+          "metadata_task_id": "rel-trial/studies-enrollment",
+          "metadata_row_index": 2,
+          "metadata_feature_names": [
+            "nct_id",
+            "start_date",
+            "target_duration"
+          ]
+        }
+      ]
+    }
+  ]
+}

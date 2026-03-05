@@ -1,0 +1,118 @@
+{
+  "datasets": [
+    {
+      "dataset": "rel-f1__results-position",
+      "examples": [
+        {
+          "input": "{\"resultId\": 7999, \"raceId\": 330, \"driverId\": 206, \"constructorId\": 31, \"number\": 11.0, \"grid\": 15, \"laps\": 76, \"date\": \"1980-03-01 00:00:00\"}",
+          "output": "12.0",
+          "metadata_task_type": "regression",
+          "metadata_feature_names": [
+            "resultId",
+            "raceId",
+            "driverId"
+          ],
+          "metadata_row_index": 0
+        },
+        {
+          "input": "{\"resultId\": 9524, \"raceId\": 383, \"driverId\": 94, \"constructorId\": 31, \"number\": 12.0, \"grid\": 3, \"laps\": 52, \"date\": \"1983-08-14 00:00:00\"}",
+          "output": "5.0",
+          "metadata_task_type": "regression",
+          "metadata_feature_names": [
+            "resultId",
+            "raceId",
+            "driverId"
+          ],
+          "metadata_row_index": 1
+        },
+        {
+          "input": "{\"resultId\": 19325, \"raceId\": 771, \"driverId\": 3, \"constructorId\": 0, \"number\": 1.0, \"grid\": 2, \"laps\": 65, \"milliseconds\": 5513686.0, \"fastestLap\": 17.0, \"date\": \"2007-05-13 12:00:00\"}",
+          "output": "3.0",
+          "metadata_task_type": "regression",
+          "metadata_feature_names": [
+            "resultId",
+            "raceId",
+            "driverId"
+          ],
+          "metadata_row_index": 2
+        }
+      ]
+    },
+    {
+      "dataset": "rel-trial__studies-has_dmc",
+      "examples": [
+        {
+          "input": "{\"nct_id\": 14438, \"start_date\": \"2004-10-31 00:00:00\", \"study_type\": \"Interventional\", \"brief_title\": \"Safety Study: Combined Modality Treatment for Non-Small Cell Lung Cancer\", \"official_title\": \"Pha...",
+          "output": "1",
+          "metadata_task_type": "binary_classification",
+          "metadata_feature_names": [
+            "nct_id",
+            "start_date",
+            "target_duration"
+          ],
+          "metadata_row_index": 0
+        },
+        {
+          "input": "{\"nct_id\": 116277, \"start_date\": \"2013-03-31 00:00:00\", \"study_type\": \"Interventional\", \"brief_title\": \"Monovision vs Multifocal Lens Insertion in Cataract Patients\", \"official_title\": \"Monovision Cor...",
+          "output": "1",
+          "metadata_task_type": "binary_classification",
+          "metadata_feature_names": [
+            "nct_id",
+            "start_date",
+            "target_duration"
+          ],
+          "metadata_row_index": 1
+        },
+        {
+          "input": "{\"nct_id\": 26428, \"start_date\": \"2006-05-31 00:00:00\", \"study_type\": \"Interventional\", \"brief_title\": \"A Pilot Study to Assess the Influence of Dietary Organic Acids on Iron Absorption.\", \"official_ti...",
+          "output": "0",
+          "metadata_task_type": "binary_classification",
+          "metadata_feature_names": [
+            "nct_id",
+            "start_date",
+            "target_duration"
+          ],
+          "metadata_row_index": 2
+        }
+      ]
+    },
+    {
+      "dataset": "rel-trial__studies-enrollment",
+      "examples": [
+        {
+          "input": "{\"nct_id\": 51748, \"start_date\": \"2008-09-30 00:00:00\", \"study_type\": \"Interventional\", \"acronym\": \"tidalvolume\", \"brief_title\": \"Influence of Tidal Volume on Postoperative Pulmonary Function\", \"offici...",
+          "output": "101.0",
+          "metadata_task_type": "regression",
+          "metadata_feature_names": [
+            "nct_id",
+            "start_date",
+            "target_duration"
+          ],
+          "metadata_row_index": 0
+        },
+        {
+          "input": "{\"nct_id\": 25048, \"start_date\": \"2006-03-31 00:00:00\", \"study_type\": \"Interventional\", \"brief_title\": \"PTK and Letrozole in Post-menopausal Women With Advanced Breast Cancer\", \"official_title\": \"Phase...",
+          "output": "4.0",
+          "metadata_task_type": "regression",
+          "metadata_feature_names": [
+            "nct_id",
+            "start_date",
+            "target_duration"
+          ],
+          "metadata_row_index": 1
+        },
+        {
+          "input": "{\"nct_id\": 847, \"start_date\": \"2000-08-31 00:00:00\", \"study_type\": \"Interventional\", \"brief_title\": \"Bone Marrow Transplant From Donor Using Less Toxic Conditioning for Patient With High Risk Hemoglob...",
+          "output": "15.0",
+          "metadata_task_type": "regression",
+          "metadata_feature_names": [
+            "nct_id",
+            "start_date",
+            "target_duration"
+          ],
+          "metadata_row_index": 2
+        }
+      ]
+    }
+  ]
+}

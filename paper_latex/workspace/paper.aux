@@ -1,0 +1,90 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyperFirstAtBeginDocument{\AtBeginDocument}
+\HyperFirstAtBeginDocument{\ifx\hyper@anchor\@undefined
+\global\let\oldnewlabel\newlabel
+\gdef\newlabel#1#2{\newlabelxx{#1}#2}
+\gdef\newlabelxx#1#2#3#4#5#6{\oldnewlabel{#1}{{#2}{#3}}}
+\AtEndDocument{\ifx\hyper@anchor\@undefined
+\let\newlabel\oldnewlabel
+\fi}
+\fi}
+\global\let\hyper@last\relax 
+\gdef\HyperFirstAtBeginDocument#1{#1}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{Fey2024}
+\citation{Robinson2024}
+\citation{Chen2025}
+\citation{Yuan2024}
+\citation{Chen2025}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
+\newlabel{sec:intro}{{1}{1}{Introduction}{section.1}{}}
+\citation{Alon2020,Topping2021,Giovanni2023}
+\citation{Polyanskiy2015}
+\citation{Fey2024}
+\citation{Robinson2024}
+\citation{Chen2025}
+\citation{Yuan2024}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Related Work}{2}{section.2}\protected@file@percent }
+\newlabel{sec:related}{{2}{2}{Related Work}{section.2}{}}
+\citation{Alon2020}
+\citation{Topping2021}
+\citation{Giovanni2023}
+\citation{Akansha2024}
+\citation{Wu2019}
+\citation{Wu2020}
+\citation{Polyanskiy2015}
+\citation{Villegas2022}
+\@writefile{toc}{\contentsline {section}{\numberline {3}Methods}{3}{section.3}\protected@file@percent }
+\newlabel{sec:method}{{3}{3}{Methods}{section.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Schema Signal Graph Construction}{3}{subsection.3.1}\protected@file@percent }
+\citation{Chen2025}
+\citation{Topping2021}
+\citation{Polyanskiy2015}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Overview of the Schema Signal Graph (SSG) framework. \textbf  {Left:} A relational database schema with tables connected by foreign-key edges; the target table $T_0$ receives predictions. \textbf  {Center:} Normalized mutual information $w(i,j) = I(X_i;Y)/H(Y)$ is estimated for each upstream table from the training split before any model training, with values shown per edge. \textbf  {Right:} The SSG with MI-weighted FK edges; edges below $p_c$ (red, dashed) are sub-critical bottlenecks; edges above $p_c$ (green, solid) are super-critical. Critical Bond Shortcutting (CBS) inserts virtual direct edges (blue arrows) from upstream tables directly to $T_0$, bypassing sub-critical hops.\relax }}{4}{figure.caption.2}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{fig:ssg_overview}{{1}{4}{Overview of the Schema Signal Graph (SSG) framework. \textbf {Left:} A relational database schema with tables connected by foreign-key edges; the target table $T_0$ receives predictions. \textbf {Center:} Normalized mutual information $w(i,j) = I(X_i;Y)/H(Y)$ is estimated for each upstream table from the training split before any model training, with values shown per edge. \textbf {Right:} The SSG with MI-weighted FK edges; edges below $p_c$ (red, dashed) are sub-critical bottlenecks; edges above $p_c$ (green, solid) are super-critical. Critical Bond Shortcutting (CBS) inserts virtual direct edges (blue arrows) from upstream tables directly to $T_0$, bypassing sub-critical hops.\relax }{figure.caption.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Relational Percolation Criticality Hypothesis}{4}{subsection.3.2}\protected@file@percent }
+\citation{Ke2017}
+\citation{Robinson2024}
+\citation{Chen2025}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Critical Bond Shortcutting}{5}{subsection.3.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}Pre-registered Evaluation Criteria}{5}{subsection.3.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}Experiments}{5}{section.4}\protected@file@percent }
+\newlabel{sec:experiments}{{4}{5}{Experiments}{section.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Dataset and Setup}{5}{subsection.4.1}\protected@file@percent }
+\citation{Chen2025}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Experiment 1: Spearman $\rho $ Falsification ($n=30$ Tasks)}{6}{subsection.4.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Spearman $\rho $ between four before-training predictors and RelGNN relative gain (\%) across all 30 RelBench tasks, with bootstrap 95\% confidence intervals (2000 iterations). The pre-registered confirmation threshold $\rho \geq 0.60$ is shown as a horizontal dashed line. No predictor approaches the threshold. Schema depth achieves the highest correlation ($\rho = +0.246$, $p = 0.190$) but remains statistically insignificant. The MI percolation score ($\rho = -0.025$) yields essentially zero correlation.\relax }}{6}{figure.caption.3}\protected@file@percent }
+\newlabel{fig:spearman}{{2}{6}{Spearman $\rho $ between four before-training predictors and RelGNN relative gain (\%) across all 30 RelBench tasks, with bootstrap 95\% confidence intervals (2000 iterations). The pre-registered confirmation threshold $\rho \geq 0.60$ is shown as a horizontal dashed line. No predictor approaches the threshold. Schema depth achieves the highest correlation ($\rho = +0.246$, $p = 0.190$) but remains statistically insignificant. The MI percolation score ($\rho = -0.025$) yields essentially zero correlation.\relax }{figure.caption.3}{}}
+\citation{Ke2017}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Spearman $\rho $ between before-training predictors and RelGNN relative gain (\%) across all 30 RelBench tasks. Bootstrap 95\% CIs shown. Pre-registered confirmation threshold: $\rho \geq 0.60$.\relax }}{7}{table.caption.4}\protected@file@percent }
+\newlabel{tab:spearman}{{1}{7}{Spearman $\rho $ between before-training predictors and RelGNN relative gain (\%) across all 30 RelBench tasks. Bootstrap 95\% CIs shown. Pre-registered confirmation threshold: $\rho \geq 0.60$.\relax }{table.caption.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Experiment 2: CBS Validation and the Inversion Finding ($n=12$ Tasks)}{7}{subsection.4.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Per-task CBS results across 12 RelBench tasks. $\Delta _\text  {CBS}$ = relative metric improvement from joining upstream tables. Tasks sorted by $\Delta _\text  {CBS}$ descending.\relax }}{7}{table.caption.5}\protected@file@percent }
+\newlabel{tab:cbs}{{2}{7}{Per-task CBS results across 12 RelBench tasks. $\Delta _\text {CBS}$ = relative metric improvement from joining upstream tables. Tasks sorted by $\Delta _\text {CBS}$ descending.\relax }{table.caption.5}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Scatter plot of cross-table join utility ($\Delta _\text  {CBS}$, percentage relative improvement from joining upstream FK-linked tables via LightGBM feature augmentation) versus total upstream mutual information in the Schema Signal Graph, across 12 RelBench tasks (5-fold CV, 39,498 out-of-fold predictions). Spearman $\rho = 0.844$ ($p = 0.0006$, $n = 12$). Points colored by percolation classification: blue circles = super-critical (high MI, RPC predicts no CBS benefit), red squares = sub-critical (low MI, RPC predicts CBS benefit). The data reveals the opposite of the RPC prediction: tasks with more informative upstream tables benefit substantially more from cross-table joining.\relax }}{8}{figure.caption.6}\protected@file@percent }
+\newlabel{fig:cbs_scatter}{{3}{8}{Scatter plot of cross-table join utility ($\Delta _\text {CBS}$, percentage relative improvement from joining upstream FK-linked tables via LightGBM feature augmentation) versus total upstream mutual information in the Schema Signal Graph, across 12 RelBench tasks (5-fold CV, 39,498 out-of-fold predictions). Spearman $\rho = 0.844$ ($p = 0.0006$, $n = 12$). Points colored by percolation classification: blue circles = super-critical (high MI, RPC predicts no CBS benefit), red squares = sub-critical (low MI, RPC predicts CBS benefit). The data reveals the opposite of the RPC prediction: tasks with more informative upstream tables benefit substantially more from cross-table joining.\relax }{figure.caption.6}{}}
+\citation{Ke2017}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}The Validated Contribution: Total Upstream MI as a Join Utility Predictor}{9}{subsection.4.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5}Discussion}{9}{section.5}\protected@file@percent }
+\newlabel{sec:discussion}{{5}{9}{Discussion}{section.5}{}}
+\bibstyle{plainnat}
+\bibdata{references}
+\bibcite{Akansha2024}{{1}{2024}{{Akansha}}{{}}}
+\bibcite{Alon2020}{{2}{2020}{{Alon and Yahav}}{{}}}
+\bibcite{Chen2025}{{3}{2025}{{Chen et~al.}}{{Chen, Kanatsoulis, and Leskovec}}}
+\bibcite{Fey2024}{{4}{2024}{{Fey et~al.}}{{Fey, Hu, Huang, Lenssen, Ranjan, Robinson, Ying, You, and Leskovec}}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Conclusion}{10}{section.6}\protected@file@percent }
+\newlabel{sec:conclusion}{{6}{10}{Conclusion}{section.6}{}}
+\bibcite{Giovanni2023}{{5}{2023}{{Giovanni et~al.}}{{Giovanni, Giusti, Barbero, Luise, Lio', and Bronstein}}}
+\bibcite{Ke2017}{{6}{2017}{{Ke et~al.}}{{Ke, Meng, Finley, Wang, Chen, Ma, Ye, and Liu}}}
+\bibcite{Polyanskiy2015}{{7}{2015}{{Polyanskiy and Wu}}{{}}}
+\bibcite{Robinson2024}{{8}{2024}{{Robinson et~al.}}{{Robinson, Ranjan, Hu, Huang, Han, Dobles, Fey, Lenssen, Yuan, Zhang, He, and Leskovec}}}
+\bibcite{Topping2021}{{9}{2021}{{Topping et~al.}}{{Topping, Giovanni, Chamberlain, Dong, and Bronstein}}}
+\bibcite{Villegas2022}{{10}{2022}{{Villegas et~al.}}{{Villegas, Gili, Caldarelli, and Gabrielli}}}
+\bibcite{Wu2020}{{11}{2020}{{Wu and Fischer}}{{}}}
+\bibcite{Wu2019}{{12}{2019}{{Wu et~al.}}{{Wu, Fischer, Chuang, and Tegmark}}}
+\bibcite{Yuan2024}{{13}{2024}{{Yuan et~al.}}{{Yuan, Zhang, He, Nitta, Hu, Wang, Shah, Huang, Stojanovic, Krumholz, Lenssen, Leskovec, and Fey}}}
+\gdef \@abspage@last{11}

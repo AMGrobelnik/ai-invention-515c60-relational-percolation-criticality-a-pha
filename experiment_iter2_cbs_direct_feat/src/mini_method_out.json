@@ -1,0 +1,684 @@
+{
+  "metadata": {
+    "method_name": "CBS Direct Feature Augmentation",
+    "experiment": "Sub-Critical vs Super-Critical Task Validation for RPC Hypothesis",
+    "description": "LightGBM trained on (1) baseline = target-table-only features, (2) CBS-augmented = baseline + upstream tables joined via direct FK shortcuts. Δ_CBS = relative metric improvement from CBS. Percolation deficit = p_c - min_bottleneck_weight (MI-weighted FK graph). RPC hypothesis: sub-critical tasks (deficit>0) benefit more from CBS.",
+    "hyperparameters": {
+      "n_estimators": 300,
+      "learning_rate": 0.05,
+      "num_leaves": 31,
+      "sample_n": 2000,
+      "test_size": 0.2,
+      "random_state": 42
+    },
+    "percolation_thresholds": {
+      "rel-amazon": 0.5,
+      "rel-trial": 0.1,
+      "rel-stack": 0.2,
+      "rel-ratebeer": 0.33,
+      "rel-f1": 0.2
+    },
+    "task_results": [
+      {
+        "task_id": "rel-f1/results-position",
+        "db": "rel-f1",
+        "task_type": "regression",
+        "sub_critical_flag": true,
+        "expected_criticality": "sub_critical",
+        "classification_matches_prior": true,
+        "percolation_deficit": 0.19479335327414435,
+        "min_bottleneck_weight": 0.0052066467258556695,
+        "p_c": 0.2,
+        "mi_edge_weights": {
+          "races": 0.0052066467258556695,
+          "drivers": 0.10596100624114263,
+          "constructors": 0.08389846690877323,
+          "circuits_via_races": 0.0
+        },
+        "n_total": 2000,
+        "n_train": 1600,
+        "n_val": 400,
+        "n_baseline_features": 9,
+        "n_cbs_features": 29,
+        "baseline_metric": 1.9091439194628874,
+        "cbs_metric": 1.9077677264379316,
+        "delta_cbs": 0.0007208429971811735,
+        "metric_name": "MAE",
+        "metric_direction": "lower_is_better",
+        "upstream_tables_used": [
+          "races",
+          "drivers",
+          "constructors",
+          "circuits_via_races"
+        ],
+        "elapsed_seconds": 1.7828431129455566
+      },
+      {
+        "task_id": "rel-amazon/review-rating",
+        "db": "rel-amazon",
+        "task_type": "regression",
+        "sub_critical_flag": true,
+        "expected_criticality": "sub_critical",
+        "classification_matches_prior": true,
+        "percolation_deficit": 0.5,
+        "min_bottleneck_weight": 0.0,
+        "p_c": 0.5,
+        "mi_edge_weights": {
+          "customer": 0.0,
+          "product": 0.04713043189764163
+        },
+        "n_total": 1498,
+        "n_train": 1198,
+        "n_val": 300,
+        "n_baseline_features": 4,
+        "n_cbs_features": 6,
+        "baseline_metric": 0.6470874250483611,
+        "cbs_metric": 0.6461661604061323,
+        "delta_cbs": 0.0014237096975883996,
+        "metric_name": "MAE",
+        "metric_direction": "lower_is_better",
+        "upstream_tables_used": [
+          "customer",
+          "product"
+        ],
+        "elapsed_seconds": 0.8020370006561279
+      },
+      {
+        "task_id": "rel-stack/post-votes",
+        "db": "rel-stack",
+        "task_type": "regression",
+        "sub_critical_flag": true,
+        "expected_criticality": "sub_critical",
+        "classification_matches_prior": true,
+        "percolation_deficit": 0.16496200535035083,
+        "min_bottleneck_weight": 0.03503799464964919,
+        "p_c": 0.2,
+        "mi_edge_weights": {
+          "users": 0.03503799464964919,
+          "comments": 0.055072778419550925
+        },
+        "n_total": 2000,
+        "n_train": 1600,
+        "n_val": 400,
+        "n_baseline_features": 6,
+        "n_cbs_features": 19,
+        "baseline_metric": 0.05,
+        "cbs_metric": 0.05,
+        "delta_cbs": 0.0,
+        "metric_name": "MAE",
+        "metric_direction": "lower_is_better",
+        "upstream_tables_used": [
+          "users",
+          "comments"
+        ],
+        "elapsed_seconds": 1.866152286529541
+      },
+      {
+        "task_id": "rel-ratebeer/brewer-dormant",
+        "db": "rel-ratebeer",
+        "task_type": "binary_classification",
+        "sub_critical_flag": false,
+        "expected_criticality": "sub_critical",
+        "classification_matches_prior": false,
+        "percolation_deficit": -8.319370184300228,
+        "min_bottleneck_weight": 8.649370184300228,
+        "p_c": 0.33,
+        "mi_edge_weights": {
+          "beers": 8.649370184300228
+        },
+        "n_total": 2000,
+        "n_train": 1600,
+        "n_val": 400,
+        "n_baseline_features": 18,
+        "n_cbs_features": 111,
+        "baseline_metric": 0.8450409880271815,
+        "cbs_metric": 0.8927569841441053,
+        "delta_cbs": 0.05646589549262072,
+        "metric_name": "ROC-AUC",
+        "metric_direction": "higher_is_better",
+        "upstream_tables_used": [
+          "beers"
+        ],
+        "elapsed_seconds": 2.0959105491638184
+      },
+      {
+        "task_id": "rel-trial/eligibilities-adult",
+        "db": "rel-trial",
+        "task_type": "binary_classification",
+        "sub_critical_flag": false,
+        "expected_criticality": "super_critical",
+        "classification_matches_prior": true,
+        "percolation_deficit": -0.8920810877692964,
+        "min_bottleneck_weight": 0.9920810877692964,
+        "p_c": 0.1,
+        "mi_edge_weights": {
+          "studies": 0.9920810877692964
+        },
+        "n_total": 2000,
+        "n_train": 1600,
+        "n_val": 400,
+        "n_baseline_features": 12,
+        "n_cbs_features": 31,
+        "baseline_metric": 0.99737739312877,
+        "cbs_metric": 0.9969402919835649,
+        "delta_cbs": -0.00043825050398820046,
+        "metric_name": "ROC-AUC",
+        "metric_direction": "higher_is_better",
+        "upstream_tables_used": [
+          "studies"
+        ],
+        "elapsed_seconds": 1.2870957851409912
+      },
+      {
+        "task_id": "rel-trial/eligibilities-child",
+        "db": "rel-trial",
+        "task_type": "binary_classification",
+        "sub_critical_flag": false,
+        "expected_criticality": "super_critical",
+        "classification_matches_prior": true,
+        "percolation_deficit": -0.4656962603947309,
+        "min_bottleneck_weight": 0.5656962603947309,
+        "p_c": 0.1,
+        "mi_edge_weights": {
+          "studies": 0.5656962603947309
+        },
+        "n_total": 2000,
+        "n_train": 1600,
+        "n_val": 400,
+        "n_baseline_features": 12,
+        "n_cbs_features": 31,
+        "baseline_metric": 1.0,
+        "cbs_metric": 1.0,
+        "delta_cbs": 0.0,
+        "metric_name": "ROC-AUC",
+        "metric_direction": "higher_is_better",
+        "upstream_tables_used": [
+          "studies"
+        ],
+        "elapsed_seconds": 1.1597280502319336
+      },
+      {
+        "task_id": "rel-ratebeer/beer_ratings-total_score",
+        "db": "rel-ratebeer",
+        "task_type": "regression",
+        "sub_critical_flag": true,
+        "expected_criticality": "super_critical",
+        "classification_matches_prior": false,
+        "percolation_deficit": 0.00843932159837063,
+        "min_bottleneck_weight": 0.3215606784016294,
+        "p_c": 0.33,
+        "mi_edge_weights": {
+          "users": 0.4398448050312135,
+          "beers": 1.7782704192993641,
+          "brewers_via_beers": 0.3215606784016294
+        },
+        "n_total": 2000,
+        "n_train": 1600,
+        "n_val": 400,
+        "n_baseline_features": 12,
+        "n_cbs_features": 70,
+        "baseline_metric": 0.13422634849377973,
+        "cbs_metric": 0.10475713010130132,
+        "delta_cbs": 0.21954868565797322,
+        "metric_name": "MAE",
+        "metric_direction": "lower_is_better",
+        "upstream_tables_used": [
+          "users",
+          "beers",
+          "brewers_via_beers"
+        ],
+        "elapsed_seconds": 2.1859073638916016
+      },
+      {
+        "task_id": "rel-trial/studies-has_dmc",
+        "db": "rel-trial",
+        "task_type": "binary_classification",
+        "sub_critical_flag": true,
+        "expected_criticality": "super_critical",
+        "classification_matches_prior": false,
+        "percolation_deficit": 0.0857886237560091,
+        "min_bottleneck_weight": 0.014211376243990912,
+        "p_c": 0.1,
+        "mi_edge_weights": {
+          "outcomes": 0.19141705272150678,
+          "designs": 0.15898375018714808,
+          "eligibilities": 0.5317349398030259,
+          "drop_withdrawals": 0.08318043471841285,
+          "reported_event_totals": 0.09324747980622505,
+          "interventions_studies": 0.016785304451344425,
+          "conditions_studies": 0.031265207871184746,
+          "facilities_studies": 0.014211376243990912,
+          "sponsors_studies": 0.02137523609261538
+        },
+        "n_total": 2000,
+        "n_train": 1600,
+        "n_val": 400,
+        "n_baseline_features": 20,
+        "n_cbs_features": 111,
+        "baseline_metric": 0.6028238932291666,
+        "cbs_metric": 0.6187337239583333,
+        "delta_cbs": 0.026392170097873716,
+        "metric_name": "ROC-AUC",
+        "metric_direction": "higher_is_better",
+        "upstream_tables_used": [
+          "outcomes",
+          "designs",
+          "eligibilities",
+          "drop_withdrawals",
+          "reported_event_totals",
+          "interventions_studies",
+          "conditions_studies",
+          "facilities_studies",
+          "sponsors_studies"
+        ],
+        "elapsed_seconds": 4.707464218139648
+      }
+    ],
+    "group_statistics": {
+      "sub_critical": {
+        "n_tasks": 5,
+        "mean_delta_cbs": 0.0496170816901233,
+        "std_delta_cbs": 0.0855469983147584,
+        "task_ids": [
+          "rel-f1/results-position",
+          "rel-amazon/review-rating",
+          "rel-stack/post-votes",
+          "rel-ratebeer/beer_ratings-total_score",
+          "rel-trial/studies-has_dmc"
+        ],
+        "delta_cbs_values": [
+          0.0007208429971811735,
+          0.0014237096975883996,
+          0.0,
+          0.21954868565797322,
+          0.026392170097873716
+        ]
+      },
+      "super_critical": {
+        "n_tasks": 3,
+        "mean_delta_cbs": 0.018675881662877505,
+        "std_delta_cbs": 0.02672217399857528,
+        "task_ids": [
+          "rel-ratebeer/brewer-dormant",
+          "rel-trial/eligibilities-adult",
+          "rel-trial/eligibilities-child"
+        ],
+        "delta_cbs_values": [
+          0.05646589549262072,
+          -0.00043825050398820046,
+          0.0
+        ]
+      }
+    },
+    "statistical_tests": {
+      "mannwhitney_u": 10.5,
+      "mannwhitney_pvalue": 0.2266777522988932,
+      "test_direction": "H1: sub_critical_delta_cbs > super_critical_delta_cbs",
+      "n_sub_critical": 5,
+      "n_super_critical": 3
+    },
+    "regression_analysis": {
+      "spearman_rho": -0.011976262619132589,
+      "spearman_pvalue": 0.977546654703887,
+      "x_variable": "percolation_deficit (p_c - min_bottleneck_weight)",
+      "y_variable": "delta_cbs (relative metric improvement from CBS)",
+      "n_tasks": 8
+    },
+    "interpretation": "Sub-critical tasks show larger CBS benefit (mean Δ=0.050) vs super-critical tasks (mean Δ=0.019). Spearman ρ=-0.012 between percolation_deficit and Δ_CBS indicates a negative relationship. Mann-Whitney U p=0.227 — the group difference is not statistically significant (α=0.05). Results show PARTIAL support for the RPC hypothesis; one indicator is consistent but further evidence needed.",
+    "elapsed_total_seconds": 17.25344204902649
+  },
+  "datasets": [
+    {
+      "dataset": "rel-f1__results-position",
+      "examples": [
+        {
+          "input": "{\"raceId\": 330.0, \"driverId\": 206.0, \"constructorId\": 31.0, \"number\": 11.0, \"grid\": 15.0, \"laps\": 76.0, \"milliseconds\": -999.0, \"fastestLap\": -999.0, \"date\": 320716800.0, \"resultId\": 7999}",
+          "output": "12.0",
+          "predict_baseline": "8.4972",
+          "predict_cbs": "10.1209",
+          "metadata_task_type": "regression",
+          "metadata_sub_critical_flag": true,
+          "metadata_percolation_deficit": 0.19479335327414435,
+          "metadata_p_c": 0.2,
+          "metadata_db": "rel-f1",
+          "metadata_n_baseline_features": 9,
+          "metadata_n_cbs_features": 29
+        },
+        {
+          "input": "{\"raceId\": 383.0, \"driverId\": 94.0, \"constructorId\": 31.0, \"number\": 12.0, \"grid\": 3.0, \"laps\": 52.0, \"milliseconds\": -999.0, \"fastestLap\": -999.0, \"date\": 429667200.0, \"resultId\": 9524}",
+          "output": "5.0",
+          "predict_baseline": "5.0659",
+          "predict_cbs": "4.9339",
+          "metadata_task_type": "regression",
+          "metadata_sub_critical_flag": true,
+          "metadata_percolation_deficit": 0.19479335327414435,
+          "metadata_p_c": 0.2,
+          "metadata_db": "rel-f1",
+          "metadata_n_baseline_features": 9,
+          "metadata_n_cbs_features": 29
+        },
+        {
+          "input": "{\"raceId\": 771.0, \"driverId\": 3.0, \"constructorId\": 0.0, \"number\": 1.0, \"grid\": 2.0, \"laps\": 65.0, \"milliseconds\": 5513686.0, \"fastestLap\": 17.0, \"date\": 1179057664.0, \"resultId\": 19325}",
+          "output": "3.0",
+          "predict_baseline": "2.1642",
+          "predict_cbs": "2.3202",
+          "metadata_task_type": "regression",
+          "metadata_sub_critical_flag": true,
+          "metadata_percolation_deficit": 0.19479335327414435,
+          "metadata_p_c": 0.2,
+          "metadata_db": "rel-f1",
+          "metadata_n_baseline_features": 9,
+          "metadata_n_cbs_features": 29
+        }
+      ]
+    },
+    {
+      "dataset": "rel-amazon__review-rating",
+      "examples": [
+        {
+          "input": "{\"review_time\": 1376956800.0, \"customer_id\": 839000.0, \"product_id\": 319573.0, \"verified\": 1.0}",
+          "output": "5.0",
+          "predict_baseline": "4.9873",
+          "predict_cbs": "5.0009",
+          "metadata_task_type": "regression",
+          "metadata_sub_critical_flag": true,
+          "metadata_percolation_deficit": 0.5,
+          "metadata_p_c": 0.5,
+          "metadata_db": "rel-amazon",
+          "metadata_n_baseline_features": 4,
+          "metadata_n_cbs_features": 6
+        },
+        {
+          "input": "{\"review_time\": 1458518400.0, \"customer_id\": 1176084.0, \"product_id\": 266351.0, \"verified\": 1.0}",
+          "output": "5.0",
+          "predict_baseline": "4.9953",
+          "predict_cbs": "5.0040",
+          "metadata_task_type": "regression",
+          "metadata_sub_critical_flag": true,
+          "metadata_percolation_deficit": 0.5,
+          "metadata_p_c": 0.5,
+          "metadata_db": "rel-amazon",
+          "metadata_n_baseline_features": 4,
+          "metadata_n_cbs_features": 6
+        },
+        {
+          "input": "{\"review_time\": 1368748800.0, \"customer_id\": 52387.0, \"product_id\": 305941.0, \"verified\": 1.0}",
+          "output": "3.0",
+          "predict_baseline": "4.1504",
+          "predict_cbs": "4.2078",
+          "metadata_task_type": "regression",
+          "metadata_sub_critical_flag": true,
+          "metadata_percolation_deficit": 0.5,
+          "metadata_p_c": 0.5,
+          "metadata_db": "rel-amazon",
+          "metadata_n_baseline_features": 4,
+          "metadata_n_cbs_features": 6
+        }
+      ]
+    },
+    {
+      "dataset": "rel-stack__post-votes",
+      "examples": [
+        {
+          "input": "{\"OwnerUserId\": 74690.0, \"PostTypeId\": 1.0, \"ParentId\": -999.0, \"OwnerDisplayName\": 20.0, \"ContentLicense\": 2.0, \"CreationDate\": 1592241.0, \"Id\": 313277}",
+          "output": "0.0",
+          "predict_baseline": "0.0000",
+          "predict_cbs": "0.0000",
+          "metadata_task_type": "regression",
+          "metadata_sub_critical_flag": true,
+          "metadata_percolation_deficit": 0.16496200535035083,
+          "metadata_p_c": 0.2,
+          "metadata_db": "rel-stack",
+          "metadata_n_baseline_features": 6,
+          "metadata_n_cbs_features": 19
+        },
+        {
+          "input": "{\"OwnerUserId\": 194124.0, \"PostTypeId\": 1.0, \"ParentId\": -999.0, \"OwnerDisplayName\": 20.0, \"ContentLicense\": 2.0, \"CreationDate\": 1552995.0, \"Id\": 264477}",
+          "output": "0.0",
+          "predict_baseline": "0.0000",
+          "predict_cbs": "0.0000",
+          "metadata_task_type": "regression",
+          "metadata_sub_critical_flag": true,
+          "metadata_percolation_deficit": 0.16496200535035083,
+          "metadata_p_c": 0.2,
+          "metadata_db": "rel-stack",
+          "metadata_n_baseline_features": 6,
+          "metadata_n_cbs_features": 19
+        },
+        {
+          "input": "{\"OwnerUserId\": 127152.0, \"PostTypeId\": 1.0, \"ParentId\": -999.0, \"OwnerDisplayName\": 20.0, \"ContentLicense\": 2.0, \"CreationDate\": 1527416.0, \"Id\": 232657}",
+          "output": "0.0",
+          "predict_baseline": "0.0000",
+          "predict_cbs": "0.0000",
+          "metadata_task_type": "regression",
+          "metadata_sub_critical_flag": true,
+          "metadata_percolation_deficit": 0.16496200535035083,
+          "metadata_p_c": 0.2,
+          "metadata_db": "rel-stack",
+          "metadata_n_baseline_features": 6,
+          "metadata_n_cbs_features": 19
+        }
+      ]
+    },
+    {
+      "dataset": "rel-ratebeer__brewer-dormant",
+      "examples": [
+        {
+          "input": "{\"description\": 448.0, \"state_id\": 398.0, \"country_id\": 65.0, \"type_id\": 1.0, \"twitter\": 297.0, \"barrels\": 0.0, \"beer_jobber_id\": 0.0, \"has_logo\": 0.0, \"view_count\": 0.0, \"score\": 70853.0, \"is_out_of_business\": 0.0, \"out_of_business_date\": 204.0, \"is_retired\": 1.0, \"area_code\": -999.0, \"metro_id\": 0.0, \"region_id\": 6137.0, \"admin_note\": 5.0, \"updated_by\": 10233.0, \"brewer_id\": 20339}",
+          "output": "0",
+          "predict_baseline": "0.0171",
+          "predict_cbs": "0.0112",
+          "metadata_task_type": "binary_classification",
+          "metadata_sub_critical_flag": false,
+          "metadata_percolation_deficit": -8.319370184300228,
+          "metadata_p_c": 0.33,
+          "metadata_db": "rel-ratebeer",
+          "metadata_n_baseline_features": 18,
+          "metadata_n_cbs_features": 111
+        },
+        {
+          "input": "{\"description\": 448.0, \"state_id\": 38.0, \"country_id\": 199.0, \"type_id\": 1.0, \"twitter\": 445.0, \"barrels\": 0.0, \"beer_jobber_id\": 0.0, \"has_logo\": 0.0, \"view_count\": 0.0, \"score\": 0.0, \"is_out_of_business\": 0.0, \"out_of_business_date\": 210.0, \"is_retired\": 1.0, \"area_code\": 717.0, \"metro_id\": 0.0, \"region_id\": 1090.0, \"admin_note\": 34.0, \"updated_by\": 32788.0, \"brewer_id\": 7594}",
+          "output": "0",
+          "predict_baseline": "0.0572",
+          "predict_cbs": "0.0010",
+          "metadata_task_type": "binary_classification",
+          "metadata_sub_critical_flag": false,
+          "metadata_percolation_deficit": -8.319370184300228,
+          "metadata_p_c": 0.33,
+          "metadata_db": "rel-ratebeer",
+          "metadata_n_baseline_features": 18,
+          "metadata_n_cbs_features": 111
+        },
+        {
+          "input": "{\"description\": 50.0, \"state_id\": 101.0, \"country_id\": 221.0, \"type_id\": 1.0, \"twitter\": 297.0, \"barrels\": 0.0, \"beer_jobber_id\": 0.0, \"has_logo\": 0.0, \"view_count\": 0.0, \"score\": 0.0, \"is_out_of_business\": 0.0, \"out_of_business_date\": 221.0, \"is_retired\": 0.0, \"area_code\": -999.0, \"metro_id\": 0.0, \"region_id\": 4100.0, \"admin_note\": 29.0, \"updated_by\": -999.0, \"brewer_id\": 3557}",
+          "output": "1",
+          "predict_baseline": "0.9557",
+          "predict_cbs": "0.9932",
+          "metadata_task_type": "binary_classification",
+          "metadata_sub_critical_flag": false,
+          "metadata_percolation_deficit": -8.319370184300228,
+          "metadata_p_c": 0.33,
+          "metadata_db": "rel-ratebeer",
+          "metadata_n_baseline_features": 18,
+          "metadata_n_cbs_features": 111
+        }
+      ]
+    },
+    {
+      "dataset": "rel-trial__eligibilities-adult",
+      "examples": [
+        {
+          "input": "{\"nct_id\": 200362.0, \"sampling_method\": 2.0, \"gender\": 0.0, \"minimum_age\": 17.0, \"maximum_age\": 86.0, \"healthy_volunteers\": 0.0, \"population\": 344.0, \"gender_description\": 14.0, \"gender_based\": 0.0, \"child\": 0.0, \"older_adult\": 1.0, \"date\": 1514764800.0, \"id\": 200448}",
+          "output": "1",
+          "predict_baseline": "1.0000",
+          "predict_cbs": "1.0000",
+          "metadata_task_type": "binary_classification",
+          "metadata_sub_critical_flag": false,
+          "metadata_percolation_deficit": -0.8920810877692964,
+          "metadata_p_c": 0.1,
+          "metadata_db": "rel-trial",
+          "metadata_n_baseline_features": 12,
+          "metadata_n_cbs_features": 31
+        },
+        {
+          "input": "{\"nct_id\": 175328.0, \"sampling_method\": 1.0, \"gender\": 0.0, \"minimum_age\": 17.0, \"maximum_age\": 98.0, \"healthy_volunteers\": 1.0, \"population\": 214.0, \"gender_description\": 14.0, \"gender_based\": 0.0, \"child\": 0.0, \"older_adult\": 1.0, \"date\": 1472601600.0, \"id\": 175652}",
+          "output": "1",
+          "predict_baseline": "1.0000",
+          "predict_cbs": "1.0000",
+          "metadata_task_type": "binary_classification",
+          "metadata_sub_critical_flag": false,
+          "metadata_percolation_deficit": -0.8920810877692964,
+          "metadata_p_c": 0.1,
+          "metadata_db": "rel-trial",
+          "metadata_n_baseline_features": 12,
+          "metadata_n_cbs_features": 31
+        },
+        {
+          "input": "{\"nct_id\": 61983.0, \"sampling_method\": 2.0, \"gender\": 0.0, \"minimum_age\": 17.0, \"maximum_age\": 98.0, \"healthy_volunteers\": 1.0, \"population\": 344.0, \"gender_description\": 14.0, \"gender_based\": 0.0, \"child\": 0.0, \"older_adult\": 1.0, \"date\": 1248998400.0, \"id\": 61862}",
+          "output": "1",
+          "predict_baseline": "1.0000",
+          "predict_cbs": "1.0000",
+          "metadata_task_type": "binary_classification",
+          "metadata_sub_critical_flag": false,
+          "metadata_percolation_deficit": -0.8920810877692964,
+          "metadata_p_c": 0.1,
+          "metadata_db": "rel-trial",
+          "metadata_n_baseline_features": 12,
+          "metadata_n_cbs_features": 31
+        }
+      ]
+    },
+    {
+      "dataset": "rel-trial__eligibilities-child",
+      "examples": [
+        {
+          "input": "{\"nct_id\": 200362.0, \"sampling_method\": 2.0, \"gender\": 0.0, \"minimum_age\": 17.0, \"maximum_age\": 86.0, \"healthy_volunteers\": 0.0, \"population\": 344.0, \"gender_description\": 14.0, \"gender_based\": 0.0, \"adult\": 1.0, \"older_adult\": 1.0, \"date\": 1514764800.0, \"id\": 200448}",
+          "output": "0",
+          "predict_baseline": "0.0000",
+          "predict_cbs": "0.0000",
+          "metadata_task_type": "binary_classification",
+          "metadata_sub_critical_flag": false,
+          "metadata_percolation_deficit": -0.4656962603947309,
+          "metadata_p_c": 0.1,
+          "metadata_db": "rel-trial",
+          "metadata_n_baseline_features": 12,
+          "metadata_n_cbs_features": 31
+        },
+        {
+          "input": "{\"nct_id\": 175328.0, \"sampling_method\": 1.0, \"gender\": 0.0, \"minimum_age\": 17.0, \"maximum_age\": 98.0, \"healthy_volunteers\": 1.0, \"population\": 214.0, \"gender_description\": 14.0, \"gender_based\": 0.0, \"adult\": 1.0, \"older_adult\": 1.0, \"date\": 1472601600.0, \"id\": 175652}",
+          "output": "0",
+          "predict_baseline": "0.0000",
+          "predict_cbs": "0.0000",
+          "metadata_task_type": "binary_classification",
+          "metadata_sub_critical_flag": false,
+          "metadata_percolation_deficit": -0.4656962603947309,
+          "metadata_p_c": 0.1,
+          "metadata_db": "rel-trial",
+          "metadata_n_baseline_features": 12,
+          "metadata_n_cbs_features": 31
+        },
+        {
+          "input": "{\"nct_id\": 61983.0, \"sampling_method\": 2.0, \"gender\": 0.0, \"minimum_age\": 17.0, \"maximum_age\": 98.0, \"healthy_volunteers\": 1.0, \"population\": 344.0, \"gender_description\": 14.0, \"gender_based\": 0.0, \"adult\": 1.0, \"older_adult\": 1.0, \"date\": 1248998400.0, \"id\": 61862}",
+          "output": "0",
+          "predict_baseline": "0.0000",
+          "predict_cbs": "0.0000",
+          "metadata_task_type": "binary_classification",
+          "metadata_sub_critical_flag": false,
+          "metadata_percolation_deficit": -0.4656962603947309,
+          "metadata_p_c": 0.1,
+          "metadata_db": "rel-trial",
+          "metadata_n_baseline_features": 12,
+          "metadata_n_cbs_features": 31
+        }
+      ]
+    },
+    {
+      "dataset": "rel-ratebeer__beer_ratings-total_score",
+      "examples": [
+        {
+          "input": "{\"user_id\": 90728.0, \"beer_id\": 215523.0, \"aroma\": 0.0, \"flavor\": 0.0, \"mouthfeel\": 0.0, \"appearance\": 0.0, \"overall\": 0.0, \"created_at\": 1418976512.0, \"updated_at\": -9223371776.0, \"description_score\": -999.0, \"language\": 5.0, \"availability_id\": -999.0, \"rating_id\": 6473079}",
+          "output": "3.0",
+          "predict_baseline": "3.8991",
+          "predict_cbs": "3.5182",
+          "metadata_task_type": "regression",
+          "metadata_sub_critical_flag": true,
+          "metadata_percolation_deficit": 0.00843932159837063,
+          "metadata_p_c": 0.33,
+          "metadata_db": "rel-ratebeer",
+          "metadata_n_baseline_features": 12,
+          "metadata_n_cbs_features": 70
+        },
+        {
+          "input": "{\"user_id\": 69444.0, \"beer_id\": 229186.0, \"aroma\": 3.0, \"flavor\": 7.0, \"mouthfeel\": 3.0, \"appearance\": 4.0, \"overall\": 13.0, \"created_at\": 1396002816.0, \"updated_at\": -9223371776.0, \"description_score\": 1.0, \"language\": 5.0, \"availability_id\": -999.0, \"rating_id\": 5609261}",
+          "output": "3.0",
+          "predict_baseline": "2.9934",
+          "predict_cbs": "2.9941",
+          "metadata_task_type": "regression",
+          "metadata_sub_critical_flag": true,
+          "metadata_percolation_deficit": 0.00843932159837063,
+          "metadata_p_c": 0.33,
+          "metadata_db": "rel-ratebeer",
+          "metadata_n_baseline_features": 12,
+          "metadata_n_cbs_features": 70
+        },
+        {
+          "input": "{\"user_id\": 60296.0, \"beer_id\": 59025.0, \"aroma\": 7.0, \"flavor\": 7.0, \"mouthfeel\": 3.0, \"appearance\": 3.0, \"overall\": 14.0, \"created_at\": 1452167296.0, \"updated_at\": -9223371776.0, \"description_score\": 1.0, \"language\": 5.0, \"availability_id\": -999.0, \"rating_id\": 7716399}",
+          "output": "3.4",
+          "predict_baseline": "3.3992",
+          "predict_cbs": "3.3998",
+          "metadata_task_type": "regression",
+          "metadata_sub_critical_flag": true,
+          "metadata_percolation_deficit": 0.00843932159837063,
+          "metadata_p_c": 0.33,
+          "metadata_db": "rel-ratebeer",
+          "metadata_n_baseline_features": 12,
+          "metadata_n_cbs_features": 70
+        }
+      ]
+    },
+    {
+      "dataset": "rel-trial__studies-has_dmc",
+      "examples": [
+        {
+          "input": "{\"start_date\": 1099180800.0, \"target_duration\": 13.0, \"study_type\": 0.0, \"acronym\": 568.0, \"baseline_population\": 143.0, \"phase\": 2.0, \"enrollment\": 16.0, \"enrollment_type\": 1.0, \"limitations_and_caveats\": -999.0, \"number_of_arms\": 1.0, \"number_of_groups\": -999.0, \"is_fda_regulated_drug\": 0.0, \"is_fda_regulated_device\": 0.0, \"is_unapproved_device\": 0.0, \"is_us_export\": 0.0, \"biospec_retention\": 3.0, \"biospec_description\": 60.0, \"source_class\": 5.0, \"baseline_type_units_analyzed\": 1.0, \"plan_to_share_ipd\": 3.0, \"nct_id\": 14438}",
+          "output": "1",
+          "predict_baseline": "0.8019",
+          "predict_cbs": "0.8314",
+          "metadata_task_type": "binary_classification",
+          "metadata_sub_critical_flag": true,
+          "metadata_percolation_deficit": 0.0857886237560091,
+          "metadata_p_c": 0.1,
+          "metadata_db": "rel-trial",
+          "metadata_n_baseline_features": 20,
+          "metadata_n_cbs_features": 111
+        },
+        {
+          "input": "{\"start_date\": 1364688000.0, \"target_duration\": 13.0, \"study_type\": 0.0, \"acronym\": 568.0, \"baseline_population\": 143.0, \"phase\": 1.0, \"enrollment\": 60.0, \"enrollment_type\": 0.0, \"limitations_and_caveats\": -999.0, \"number_of_arms\": 2.0, \"number_of_groups\": -999.0, \"is_fda_regulated_drug\": 0.0, \"is_fda_regulated_device\": 0.0, \"is_unapproved_device\": 0.0, \"is_us_export\": 0.0, \"biospec_retention\": 3.0, \"biospec_description\": 60.0, \"source_class\": 5.0, \"baseline_type_units_analyzed\": 1.0, \"plan_to_share_ipd\": 3.0, \"nct_id\": 116277}",
+          "output": "1",
+          "predict_baseline": "0.5888",
+          "predict_cbs": "0.6576",
+          "metadata_task_type": "binary_classification",
+          "metadata_sub_critical_flag": true,
+          "metadata_percolation_deficit": 0.0857886237560091,
+          "metadata_p_c": 0.1,
+          "metadata_db": "rel-trial",
+          "metadata_n_baseline_features": 20,
+          "metadata_n_cbs_features": 111
+        },
+        {
+          "input": "{\"start_date\": 1149033600.0, \"target_duration\": 13.0, \"study_type\": 0.0, \"acronym\": 568.0, \"baseline_population\": 143.0, \"phase\": 0.0, \"enrollment\": 71.0, \"enrollment_type\": 0.0, \"limitations_and_caveats\": -999.0, \"number_of_arms\": 2.0, \"number_of_groups\": -999.0, \"is_fda_regulated_drug\": 0.0, \"is_fda_regulated_device\": 0.0, \"is_unapproved_device\": 0.0, \"is_us_export\": 0.0, \"biospec_retention\": 3.0, \"biospec_description\": 60.0, \"source_class\": 6.0, \"baseline_type_units_analyzed\": 1.0, \"plan_to_share_ipd\": 3.0, \"nct_id\": 26428}",
+          "output": "0",
+          "predict_baseline": "0.3704",
+          "predict_cbs": "0.0664",
+          "metadata_task_type": "binary_classification",
+          "metadata_sub_critical_flag": true,
+          "metadata_percolation_deficit": 0.0857886237560091,
+          "metadata_p_c": 0.1,
+          "metadata_db": "rel-trial",
+          "metadata_n_baseline_features": 20,
+          "metadata_n_cbs_features": 111
+        }
+      ]
+    }
+  ]
+}

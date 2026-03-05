@@ -1,0 +1,13 @@
+{
+  "id": "data_id2_it1__claude-sonnet-4-6",
+  "type": "code",
+  "title": "RelBench Schema + Training-Split Data Package for MI-Based Percolation Analysis",
+  "summary": "",
+  "original_path": "/ai-inventor/aii_pipeline/runs/run__20260305_034133/3_invention_loop/iter_1/gen_art/data_id2_it1__claude-sonnet-4-6",
+  "demo_path": "/ai-inventor/aii_pipeline/runs/run__20260305_034133/4_gen_paper_repo/data_id2_it1__claude-sonnet-4-6",
+  "out_expected_files": {
+    "notebook": "",
+    "mini_data_file": ""
+  },
+  "notebook_path": "/ai-inventor/aii_pipeline/runs/run__20260305_034133/4_gen_paper_repo/data_id2_it1__claude-sonnet-4-6/data_code_demo.ipynb"
+}

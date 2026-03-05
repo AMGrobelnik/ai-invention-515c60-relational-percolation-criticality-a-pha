@@ -1,0 +1,13 @@
+{
+  "id": "exp_id2_it3__claude-sonnet-4-6",
+  "type": "code",
+  "title": "CBS Validation: OLS Regression of \u0394_CBS on Percolation Deficit Across 12+ RelBench Tasks",
+  "summary": "",
+  "original_path": "/ai-inventor/aii_pipeline/runs/run__20260305_034133/3_invention_loop/iter_3/gen_art/exp_id2_it3__claude-sonnet-4-6",
+  "demo_path": "/ai-inventor/aii_pipeline/runs/run__20260305_034133/4_gen_paper_repo/exp_id2_it3__claude-sonnet-4-6",
+  "out_expected_files": {
+    "notebook": "",
+    "mini_data_file": ""
+  },
+  "notebook_path": "/ai-inventor/aii_pipeline/runs/run__20260305_034133/4_gen_paper_repo/exp_id2_it3__claude-sonnet-4-6/method_code_demo.ipynb"
+}

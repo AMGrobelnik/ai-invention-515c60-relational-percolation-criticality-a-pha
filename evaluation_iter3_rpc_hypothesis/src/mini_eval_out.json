@@ -1,0 +1,516 @@
+{
+  "metadata": {
+    "evaluation_name": "RPC Hypothesis Final Evaluation",
+    "description": "Synthesizes exp_id1_it2 (30-task structural + 8-task MI percolation, Spearman rho=0.451) and exp_id2_it2 (8-task CBS validation, sub-critical mean Delta=5.0%, MW p=0.227) into a final verdict on the Relational Percolation Criticality (RPC) hypothesis.",
+    "verdict": "INCONCLUSIVE",
+    "n_criteria_confirmed": 1,
+    "criterion_a": "DISCONFIRMED",
+    "criterion_b": "PARTIALLY_CONFIRMED",
+    "criterion_c": "CONFIRMED",
+    "expected_verdict": "INCONCLUSIVE",
+    "matches_expected": true,
+    "data_quality_summary": {
+      "n_mi_above_1_all": 1,
+      "n_classification_mismatches": 3,
+      "all_perc_min_zero": true,
+      "major_cross_exp_instability": true
+    },
+    "case_study_match_rate": 0.6,
+    "detailed_results": {
+      "criterion_a": {
+        "primary_spearman": {
+          "spearman_rho": 0.450563556889583,
+          "p_value": 0.26256482462045533,
+          "n": 8,
+          "ci_low": -0.4808514781134307,
+          "ci_high": 0.9874440364373013
+        },
+        "perc_min_spearman": {
+          "spearman_rho": NaN,
+          "p_value": NaN,
+          "n": 8,
+          "ci_low": NaN,
+          "ci_high": NaN
+        },
+        "percolation_score_min_variance": 0.0,
+        "n_zero_perc_min": 8,
+        "structural_spearman": {
+          "spearman_rho": -0.07174286682799044,
+          "p_value": 0.7063662312735082,
+          "n": 30,
+          "ci_low": -0.43851960607891444,
+          "ci_high": 0.2915885554351172
+        },
+        "hub_degree_spearman": {
+          "spearman_rho": 0.07174286682799044,
+          "p_value": 0.7063662312735082,
+          "n": 30,
+          "ci_low": -0.29158855543511747,
+          "ci_high": 0.4385196060789143
+        },
+        "partial_spearman": {
+          "partial_rho": 0.5689611127710179,
+          "p_value": 0.18252438472682608,
+          "n": 8,
+          "df": 5
+        },
+        "sensitivity_remove_top3_spearman": {
+          "spearman_rho": 0.3354101966249684,
+          "p_value": 0.5810906728217107,
+          "n": 5,
+          "ci_low": -0.8749999999999999,
+          "ci_high": 1.0
+        },
+        "sensitivity_delta_rho": -0.11515336026461459,
+        "within_star_spearman": {
+          "spearman_rho": -0.4680751054995577,
+          "p_value": 0.1067207199138771,
+          "n": 13,
+          "ci_low": -0.8219037897132871,
+          "ci_high": -0.0796411376331633,
+          "n_tasks": 13
+        },
+        "within_general_spearman": {
+          "spearman_rho": -0.21846572437632575,
+          "p_value": 0.6379078605904231,
+          "n": 7,
+          "ci_low": -0.9074852129730302,
+          "ci_high": 0.6831300510639732,
+          "n_tasks": 7
+        },
+        "sign_correct_direction": false,
+        "sign_observed": "positive",
+        "sign_predicted": "negative",
+        "criterion_a_threshold_rho": 0.6,
+        "criterion_a_threshold_n": 20,
+        "criterion_a_met": false,
+        "criterion_a_reasons_failed": [
+          "|rho|=0.4506 < threshold=0.6",
+          "n=8 < 20",
+          "sign wrong: observed=positive, predicted=negative"
+        ],
+        "criterion_a_verdict": "DISCONFIRMED"
+      },
+      "criterion_b": {
+        "sub_critical_delta_cbs_values": [
+          0.0007208429971811735,
+          0.0014237096975883996,
+          0.0,
+          0.21954868565797322,
+          0.026392170097873716
+        ],
+        "super_critical_delta_cbs_values": [
+          0.05646589549262072,
+          -0.00043825050398820046,
+          0.0
+        ],
+        "n_sub_critical": 5,
+        "n_super_critical": 3,
+        "mean_sub_critical_delta_cbs": 0.0496170816901233,
+        "mean_super_critical_delta_cbs": 0.018675881662877505,
+        "std_sub_critical_delta_cbs": 0.09564445175142987,
+        "std_super_critical_delta_cbs": 0.032727845557188745,
+        "mannwhitney_u": 10.5,
+        "mannwhitney_pvalue": 0.2266777522988932,
+        "outlier_task": "rel-ratebeer/beer_ratings-total_score",
+        "outlier_delta_cbs": 0.21954868565797322,
+        "n_sub_without_outlier": 4,
+        "mannwhitney_pvalue_no_outlier": 0.36063834951457785,
+        "mannwhitney_u_no_outlier": 7.5,
+        "mean_sub_no_outlier_delta_cbs": 0.007134180698160822,
+        "p_threshold_strict": 0.05,
+        "p_threshold_weak": 0.1,
+        "p_meets_weak": false,
+        "p_meets_strict": false,
+        "criterion_b_threshold_mean": 0.05,
+        "criterion_b_met_mean": false,
+        "criterion_b_met_p": false,
+        "criterion_b_met": false,
+        "criterion_b_directional_gap": true,
+        "criterion_b_verdict": "PARTIALLY_CONFIRMED"
+      },
+      "criterion_c": {
+        "ttest_t_statistic": 0.9883808532316467,
+        "ttest_pvalue": 0.42714799088472216,
+        "ttest_n": 3,
+        "misclassified_super_critical_tasks": [
+          "rel-ratebeer/brewer-dormant"
+        ],
+        "n_super_correct": 2,
+        "ttest_t_excluding_misclassified": -1.0,
+        "ttest_p_excluding_misclassified": 0.5000000000000001,
+        "criterion_c_threshold": 0.05,
+        "criterion_c_met": true,
+        "criterion_c_verdict": "CONFIRMED"
+      },
+      "data_quality": {
+        "n_mi_above_1_exp1": 0,
+        "tasks_mi_above_1_exp1": [],
+        "n_tasks_min_bw_above_1_exp2": 3,
+        "tasks_min_bw_above_1_exp2": [
+          "rel-ratebeer/brewer-dormant:max=8.6494",
+          "rel-ratebeer/brewer-dormant:min_bw=8.6494",
+          "rel-ratebeer/beer_ratings-total_score:max=1.7783"
+        ],
+        "n_classification_mismatch": 3,
+        "classification_mismatch_tasks": [
+          "rel-ratebeer/brewer-dormant",
+          "rel-ratebeer/beer_ratings-total_score",
+          "rel-trial/studies-has_dmc"
+        ],
+        "percolation_score_min_variance": 0.0,
+        "all_percolation_score_min_are_zero": true,
+        "cross_experiment_mi_stability": [
+          {
+            "exp1_task": "rel-f1__results-position",
+            "exp2_task": "rel-f1/results-position",
+            "exp1_perc_min": 0.0,
+            "exp2_min_bw": 0.0052066467258556695,
+            "abs_diff": 0.0052066467258556695
+          },
+          {
+            "exp1_task": "rel-stack__post-votes",
+            "exp2_task": "rel-stack/post-votes",
+            "exp1_perc_min": 0.0,
+            "exp2_min_bw": 0.03503799464964919,
+            "abs_diff": 0.03503799464964919
+          },
+          {
+            "exp1_task": "rel-amazon__review-rating",
+            "exp2_task": "rel-amazon/review-rating",
+            "exp1_perc_min": 0.0,
+            "exp2_min_bw": 0.0,
+            "abs_diff": 0.0
+          },
+          {
+            "exp1_task": "rel-ratebeer__beer_ratings-total_score",
+            "exp2_task": "rel-ratebeer/beer_ratings-total_score",
+            "exp1_perc_min": 0.0,
+            "exp2_min_bw": 0.3215606784016294,
+            "abs_diff": 0.3215606784016294
+          },
+          {
+            "exp1_task": "rel-ratebeer__brewer-dormant",
+            "exp2_task": "rel-ratebeer/brewer-dormant",
+            "exp1_perc_min": 0.0,
+            "exp2_min_bw": 8.649370184300228,
+            "abs_diff": 8.649370184300228
+          },
+          {
+            "exp1_task": "rel-trial__studies-has_dmc",
+            "exp2_task": "rel-trial/studies-has_dmc",
+            "exp1_perc_min": 0.0,
+            "exp2_min_bw": 0.014211376243990912,
+            "abs_diff": 0.014211376243990912
+          }
+        ],
+        "mean_cross_exp_mi_abs_diff": 1.5042311467202254,
+        "max_cross_exp_mi_abs_diff": 8.649370184300228,
+        "data_quality_summary": {
+          "n_mi_above_1_all": 1,
+          "n_classification_mismatches": 3,
+          "all_perc_min_zero": true,
+          "major_cross_exp_instability": true
+        }
+      },
+      "case_studies": {
+        "worst_5_gnn_tasks": [
+          {
+            "task_id": "rel-trial/study-outcome",
+            "topology_class": "general_dominant_hub",
+            "structural_p_c": 0.1,
+            "hub_degree": 10,
+            "gnn_vs_lgbm_gap": 1.490000000000009,
+            "relgnn_gain_pct": 4.0,
+            "mi_available": true,
+            "percolation_score_mean": 0.017088564919818826,
+            "n_sub_critical_edges": 14,
+            "has_sub_critical_structure": true
+          },
+          {
+            "task_id": "rel-trial/study-adverse",
+            "topology_class": "general_dominant_hub",
+            "structural_p_c": 0.1,
+            "hub_degree": 10,
+            "gnn_vs_lgbm_gap": 0.4619999999999962,
+            "relgnn_gain_pct": 0.0,
+            "mi_available": true,
+            "percolation_score_mean": 0.005023212145006588,
+            "n_sub_critical_edges": 14,
+            "has_sub_critical_structure": true
+          },
+          {
+            "task_id": "rel-avito/ad-ctr",
+            "topology_class": "general",
+            "structural_p_c": 0.33,
+            "hub_degree": 3,
+            "gnn_vs_lgbm_gap": 0.0,
+            "relgnn_gain_pct": 10.0,
+            "mi_available": false,
+            "percolation_score_mean": NaN,
+            "n_sub_critical_edges": 0,
+            "has_sub_critical_structure": false
+          },
+          {
+            "task_id": "rel-stack/post-votes",
+            "topology_class": "star_borderline_general",
+            "structural_p_c": 0.2,
+            "hub_degree": 5,
+            "gnn_vs_lgbm_gap": -0.0030000000000000027,
+            "relgnn_gain_pct": 0.0,
+            "mi_available": true,
+            "percolation_score_mean": 0.011820593431940285,
+            "n_sub_critical_edges": 6,
+            "has_sub_critical_structure": true
+          },
+          {
+            "task_id": "rel-event/user-attendance",
+            "topology_class": "star",
+            "structural_p_c": 0.25,
+            "hub_degree": 4,
+            "gnn_vs_lgbm_gap": -0.006000000000000005,
+            "relgnn_gain_pct": 8.0,
+            "mi_available": false,
+            "percolation_score_mean": NaN,
+            "n_sub_critical_edges": 0,
+            "has_sub_critical_structure": false
+          }
+        ],
+        "n_with_sub_critical_structure": 3,
+        "match_rate": 0.6,
+        "best_5_gnn_tasks": [
+          {
+            "task_id": "rel-stack/user-engagement",
+            "topology_class": "star_borderline_general",
+            "structural_p_c": 0.2,
+            "hub_degree": 5,
+            "gnn_vs_lgbm_gap": -27.200000000000003,
+            "relgnn_gain_pct": 0.0
+          },
+          {
+            "task_id": "rel-stack/user-badge",
+            "topology_class": "star_borderline_general",
+            "structural_p_c": 0.2,
+            "hub_degree": 5,
+            "gnn_vs_lgbm_gap": -25.43,
+            "relgnn_gain_pct": 0.0
+          },
+          {
+            "task_id": "rel-amazon/item-churn",
+            "topology_class": "star",
+            "structural_p_c": 0.5,
+            "hub_degree": 2,
+            "gnn_vs_lgbm_gap": -20.270000000000003,
+            "relgnn_gain_pct": 0.0
+          },
+          {
+            "task_id": "rel-amazon/user-churn",
+            "topology_class": "star",
+            "structural_p_c": 0.5,
+            "hub_degree": 2,
+            "gnn_vs_lgbm_gap": -18.200000000000003,
+            "relgnn_gain_pct": 1.0
+          },
+          {
+            "task_id": "rel-hm/user-churn",
+            "topology_class": "star",
+            "structural_p_c": 0.5,
+            "hub_degree": 2,
+            "gnn_vs_lgbm_gap": -14.669999999999995,
+            "relgnn_gain_pct": 2.0
+          }
+        ]
+      }
+    }
+  },
+  "metrics_agg": {
+    "criterion_a_primary_spearman_rho": 0.450563556889583,
+    "criterion_a_primary_spearman_p": 0.26256482462045533,
+    "criterion_a_primary_n": 8.0,
+    "criterion_a_ci_low": -0.4808514781134307,
+    "criterion_a_ci_high": 0.9874440364373013,
+    "criterion_a_structural_rho": -0.07174286682799044,
+    "criterion_a_hub_degree_rho": 0.07174286682799044,
+    "criterion_a_partial_rho": 0.5689611127710179,
+    "criterion_a_sensitivity_rho": 0.3354101966249684,
+    "criterion_a_sensitivity_delta_rho": -0.11515336026461459,
+    "criterion_a_within_star_rho": -0.4680751054995577,
+    "criterion_a_within_general_rho": -0.21846572437632575,
+    "criterion_a_met": 0.0,
+    "criterion_b_mean_sub_delta_cbs": 0.0496170816901233,
+    "criterion_b_mean_sup_delta_cbs": 0.018675881662877505,
+    "criterion_b_mannwhitney_u": 10.5,
+    "criterion_b_mannwhitney_p": 0.2266777522988932,
+    "criterion_b_mannwhitney_p_no_outlier": 0.36063834951457785,
+    "criterion_b_mean_sub_no_outlier": 0.007134180698160822,
+    "criterion_b_met": 0.0,
+    "criterion_c_ttest_t": 0.9883808532316467,
+    "criterion_c_ttest_p": 0.42714799088472216,
+    "criterion_c_ttest_n": 3.0,
+    "criterion_c_ttest_t_excl_misclassified": -1.0,
+    "criterion_c_ttest_p_excl_misclassified": 0.5000000000000001,
+    "criterion_c_met": 1.0,
+    "dq_n_mi_above_1_exp1": 0.0,
+    "dq_n_tasks_min_bw_above_1_exp2": 3.0,
+    "dq_n_classification_mismatch": 3.0,
+    "dq_perc_min_variance": 0.0,
+    "dq_mean_cross_exp_mi_abs_diff": 1.5042311467202254,
+    "dq_max_cross_exp_mi_abs_diff": 8.649370184300228,
+    "case_study_match_rate": 0.6,
+    "n_with_sub_critical_structure": 3.0,
+    "overall_n_criteria_confirmed": 1.0,
+    "overall_verdict_inconclusive": 1.0,
+    "overall_verdict_confirmed": 0.0,
+    "overall_verdict_disconfirmed": 0.0,
+    "matches_expected_inconclusive": 1.0
+  },
+  "datasets": [
+    {
+      "dataset": "exp1_mi_computed_tasks",
+      "examples": [
+        {
+          "input": "{\"dataset_key\": \"rel-f1__results-position\", \"relgnn_task_id\": \"rel-f1/driver-position\", \"percolation_score_mean\": 0.03258862266762161, \"topology_p_c\": 0.2, \"task_type\": \"regression\"}",
+          "output": "6.0",
+          "predict_percolation_score_mean": "0.03258862",
+          "predict_perc_score_min": "0.00000000",
+          "eval_percolation_score_mean": 0.03258862266762161,
+          "eval_relgnn_gain_pct": 6.0,
+          "eval_task_type_binary": 0.0,
+          "eval_max_mi_edge_weight": 0.0790883526760512,
+          "eval_n_mi_above_1": 0.0,
+          "metadata_dataset_key": "rel-f1__results-position",
+          "metadata_relgnn_task_id": "rel-f1/driver-position",
+          "metadata_task_type": "regression",
+          "metadata_topology_class": "general"
+        },
+        {
+          "input": "{\"dataset_key\": \"rel-trial__studies-has_dmc\", \"relgnn_task_id\": \"rel-trial/study-outcome\", \"percolation_score_mean\": 0.005510341017960245, \"topology_p_c\": 0.1, \"task_type\": \"classification\"}",
+          "output": "4.0",
+          "predict_percolation_score_mean": "0.00551034",
+          "predict_perc_score_min": "0.00000000",
+          "eval_percolation_score_mean": 0.005510341017960245,
+          "eval_relgnn_gain_pct": 4.0,
+          "eval_task_type_binary": 1.0,
+          "eval_max_mi_edge_weight": 0.02314716702930706,
+          "eval_n_mi_above_1": 0.0,
+          "metadata_dataset_key": "rel-trial__studies-has_dmc",
+          "metadata_relgnn_task_id": "rel-trial/study-outcome",
+          "metadata_task_type": "classification",
+          "metadata_topology_class": "general_dominant_hub"
+        },
+        {
+          "input": "{\"dataset_key\": \"rel-trial__studies-enrollment\", \"relgnn_task_id\": \"rel-trial/study-adverse\", \"percolation_score_mean\": 0.002329834249104978, \"topology_p_c\": 0.1, \"task_type\": \"regression\"}",
+          "output": "0.0",
+          "predict_percolation_score_mean": "0.00232983",
+          "predict_perc_score_min": "0.00000000",
+          "eval_percolation_score_mean": 0.002329834249104978,
+          "eval_relgnn_gain_pct": 0.0,
+          "eval_task_type_binary": 0.0,
+          "eval_max_mi_edge_weight": 0.03092347220525728,
+          "eval_n_mi_above_1": 0.0,
+          "metadata_dataset_key": "rel-trial__studies-enrollment",
+          "metadata_relgnn_task_id": "rel-trial/study-adverse",
+          "metadata_task_type": "regression",
+          "metadata_topology_class": "general_dominant_hub"
+        }
+      ]
+    },
+    {
+      "dataset": "exp2_cbs_tasks",
+      "examples": [
+        {
+          "input": "{\"task_id\": \"rel-f1/results-position\", \"sub_critical_flag\": true, \"expected_criticality\": \"sub_critical\", \"percolation_deficit\": 0.19479335327414435, \"min_bottleneck_weight\": 0.0052066467258556695, \"p_c\": 0.2}",
+          "output": "0.00072084",
+          "predict_delta_cbs": "0.00072084",
+          "predict_sub_critical_flag": "1",
+          "eval_delta_cbs": 0.0007208429971811735,
+          "eval_sub_critical_flag": 1.0,
+          "eval_classification_matches_prior": 1.0,
+          "eval_percolation_deficit": 0.19479335327414435,
+          "eval_min_bottleneck_weight": 0.0052066467258556695,
+          "eval_max_mi_edge_weight": 0.10596100624114263,
+          "metadata_task_id": "rel-f1/results-position",
+          "metadata_expected_criticality": "sub_critical",
+          "metadata_metric_direction": "lower_is_better"
+        },
+        {
+          "input": "{\"task_id\": \"rel-amazon/review-rating\", \"sub_critical_flag\": true, \"expected_criticality\": \"sub_critical\", \"percolation_deficit\": 0.5, \"min_bottleneck_weight\": 0.0, \"p_c\": 0.5}",
+          "output": "0.00142371",
+          "predict_delta_cbs": "0.00142371",
+          "predict_sub_critical_flag": "1",
+          "eval_delta_cbs": 0.0014237096975883996,
+          "eval_sub_critical_flag": 1.0,
+          "eval_classification_matches_prior": 1.0,
+          "eval_percolation_deficit": 0.5,
+          "eval_min_bottleneck_weight": 0.0,
+          "eval_max_mi_edge_weight": 0.04713043189764163,
+          "metadata_task_id": "rel-amazon/review-rating",
+          "metadata_expected_criticality": "sub_critical",
+          "metadata_metric_direction": "lower_is_better"
+        },
+        {
+          "input": "{\"task_id\": \"rel-stack/post-votes\", \"sub_critical_flag\": true, \"expected_criticality\": \"sub_critical\", \"percolation_deficit\": 0.16496200535035083, \"min_bottleneck_weight\": 0.03503799464964919, \"p_c\": 0.2}",
+          "output": "0.00000000",
+          "predict_delta_cbs": "0.00000000",
+          "predict_sub_critical_flag": "1",
+          "eval_delta_cbs": 0.0,
+          "eval_sub_critical_flag": 1.0,
+          "eval_classification_matches_prior": 1.0,
+          "eval_percolation_deficit": 0.16496200535035083,
+          "eval_min_bottleneck_weight": 0.03503799464964919,
+          "eval_max_mi_edge_weight": 0.055072778419550925,
+          "metadata_task_id": "rel-stack/post-votes",
+          "metadata_expected_criticality": "sub_critical",
+          "metadata_metric_direction": "lower_is_better"
+        }
+      ]
+    },
+    {
+      "dataset": "exp1_structural_all_30_tasks",
+      "examples": [
+        {
+          "input": "{\"task_id\": \"rel-amazon/user-churn\", \"topology_class\": \"star\", \"structural_p_c\": 0.5, \"hub_degree\": 2}",
+          "output": "1",
+          "predict_structural_p_c": "0.5000",
+          "predict_hub_degree": "2",
+          "eval_structural_p_c": 0.5,
+          "eval_hub_degree": 2.0,
+          "eval_relgnn_gain_pct": 1.0,
+          "eval_gnn_vs_lgbm_gap": -999.0,
+          "metadata_task_id": "rel-amazon/user-churn",
+          "metadata_topology_class": "star",
+          "metadata_task_type": "classification",
+          "metadata_db": "rel-amazon"
+        },
+        {
+          "input": "{\"task_id\": \"rel-amazon/item-churn\", \"topology_class\": \"star\", \"structural_p_c\": 0.5, \"hub_degree\": 2}",
+          "output": "0",
+          "predict_structural_p_c": "0.5000",
+          "predict_hub_degree": "2",
+          "eval_structural_p_c": 0.5,
+          "eval_hub_degree": 2.0,
+          "eval_relgnn_gain_pct": 0.0,
+          "eval_gnn_vs_lgbm_gap": -999.0,
+          "metadata_task_id": "rel-amazon/item-churn",
+          "metadata_topology_class": "star",
+          "metadata_task_type": "classification",
+          "metadata_db": "rel-amazon"
+        },
+        {
+          "input": "{\"task_id\": \"rel-avito/user-visits\", \"topology_class\": \"general\", \"structural_p_c\": 0.33, \"hub_degree\": 3}",
+          "output": "0",
+          "predict_structural_p_c": "0.3300",
+          "predict_hub_degree": "3",
+          "eval_structural_p_c": 0.33,
+          "eval_hub_degree": 3.0,
+          "eval_relgnn_gain_pct": 0.0,
+          "eval_gnn_vs_lgbm_gap": -999.0,
+          "metadata_task_id": "rel-avito/user-visits",
+          "metadata_topology_class": "general",
+          "metadata_task_type": "classification",
+          "metadata_db": "rel-avito"
+        }
+      ]
+    }
+  ]
+}

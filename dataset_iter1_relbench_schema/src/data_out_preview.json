@@ -1,0 +1,2237 @@
+[
+  {
+    "task_id": "rel-f1/driver-position",
+    "db_name": "rel-f1",
+    "task_name": "driver-position",
+    "task_type": "regression",
+    "target_table": "drivers",
+    "target_col": "position",
+    "eval_metric": "r2",
+    "published_gnn_metric": null,
+    "metric_name": "mae",
+    "tables": [
+      {
+        "name": "results",
+        "columns": [
+          {
+            "col_name": "resultId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "raceId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "driverId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "constructorId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "number",
+            "dtype": "float64"
+          },
+          {
+            "col_name": "grid",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "position",
+            "dtype": "float64"
+          },
+          {
+            "col_name": "positionOrder",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "points",
+            "dtype": "float64"
+          },
+          {
+            "col_name": "laps",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "milliseconds",
+            "dtype": "float64"
+          },
+          {
+            "col_name": "fastestLap",
+            "dtype": "float64"
+          },
+          {
+            "col_name": "rank",
+            "dtype": "float64"
+          },
+          {
+            "col_name": "statusId",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "date",
+            "dtype": "datetime64[ns]"
+          }
+        ],
+        "row_count": 20323,
+        "pkey_col": "resultId",
+        "time_col": "date",
+        "parquet_path": "tables/rel-f1/results.parquet"
+      },
+      {
+        "name": "qualifying",
+        "columns": [
+          {
+            "col_name": "qualifyId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "raceId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "driverId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "constructorId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "number",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "position",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "date",
+            "dtype": "datetime64[ns]"
+          }
+        ],
+        "row_count": 4082,
+        "pkey_col": "qualifyId",
+        "time_col": "date",
+        "parquet_path": "tables/rel-f1/qualifying.parquet"
+      },
+      {
+        "name": "circuits",
+        "columns": [
+          {
+            "col_name": "circuitId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "circuitRef",
+            "dtype": "object"
+          },
+          {
+            "col_name": "name",
+            "dtype": "object"
+          },
+          {
+            "col_name": "location",
+            "dtype": "object"
+          },
+          {
+            "col_name": "country",
+            "dtype": "object"
+          },
+          {
+            "col_name": "lat",
+            "dtype": "float64"
+          },
+          {
+            "col_name": "lng",
+            "dtype": "float64"
+          },
+          {
+            "col_name": "alt",
+            "dtype": "float64"
+          }
+        ],
+        "row_count": 77,
+        "pkey_col": "circuitId",
+        "time_col": null,
+        "parquet_path": "tables/rel-f1/circuits.parquet"
+      },
+      {
+        "name": "constructor_results",
+        "columns": [
+          {
+            "col_name": "constructorResultsId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "raceId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "constructorId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "points",
+            "dtype": "float64"
+          },
+          {
+            "col_name": "date",
+            "dtype": "datetime64[ns]"
+          }
+        ],
+        "row_count": 9408,
+        "pkey_col": "constructorResultsId",
+        "time_col": "date",
+        "parquet_path": "tables/rel-f1/constructor_results.parquet"
+      },
+      {
+        "name": "constructors",
+        "columns": [
+          {
+            "col_name": "constructorId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "constructorRef",
+            "dtype": "object"
+          },
+          {
+            "col_name": "name",
+            "dtype": "object"
+          },
+          {
+            "col_name": "nationality",
+            "dtype": "object"
+          }
+        ],
+        "row_count": 211,
+        "pkey_col": "constructorId",
+        "time_col": null,
+        "parquet_path": "tables/rel-f1/constructors.parquet"
+      },
+      {
+        "name": "standings",
+        "columns": [
+          {
+            "col_name": "driverStandingsId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "raceId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "driverId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "points",
+            "dtype": "float64"
+          },
+          {
+            "col_name": "position",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "wins",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "date",
+            "dtype": "datetime64[ns]"
+          }
+        ],
+        "row_count": 28115,
+        "pkey_col": "driverStandingsId",
+        "time_col": "date",
+        "parquet_path": "tables/rel-f1/standings.parquet"
+      },
+      {
+        "name": "constructor_standings",
+        "columns": [
+          {
+            "col_name": "constructorStandingsId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "raceId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "constructorId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "points",
+            "dtype": "float64"
+          },
+          {
+            "col_name": "position",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "wins",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "date",
+            "dtype": "datetime64[ns]"
+          }
+        ],
+        "row_count": 10170,
+        "pkey_col": "constructorStandingsId",
+        "time_col": "date",
+        "parquet_path": "tables/rel-f1/constructor_standings.parquet"
+      },
+      {
+        "name": "drivers",
+        "columns": [
+          {
+            "col_name": "driverId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "driverRef",
+            "dtype": "object"
+          },
+          {
+            "col_name": "code",
+            "dtype": "object"
+          },
+          {
+            "col_name": "forename",
+            "dtype": "object"
+          },
+          {
+            "col_name": "surname",
+            "dtype": "object"
+          },
+          {
+            "col_name": "dob",
+            "dtype": "datetime64[ns]"
+          },
+          {
+            "col_name": "nationality",
+            "dtype": "object"
+          }
+        ],
+        "row_count": 857,
+        "pkey_col": "driverId",
+        "time_col": null,
+        "parquet_path": "tables/rel-f1/drivers.parquet"
+      },
+      {
+        "name": "races",
+        "columns": [
+          {
+            "col_name": "raceId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "year",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "round",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "circuitId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "name",
+            "dtype": "object"
+          },
+          {
+            "col_name": "date",
+            "dtype": "datetime64[ns]"
+          },
+          {
+            "col_name": "time",
+            "dtype": "object"
+          }
+        ],
+        "row_count": 820,
+        "pkey_col": "raceId",
+        "time_col": "date",
+        "parquet_path": "tables/rel-f1/races.parquet"
+      }
+    ],
+    "fk_edges": [
+      {
+        "src_table": "results",
+        "src_col": "raceId",
+        "dst_table": "races",
+        "dst_col": "raceId"
+      },
+      {
+        "src_table": "results",
+        "src_col": "driverId",
+        "dst_table": "drivers",
+        "dst_col": "driverId"
+      },
+      {
+        "src_table": "results",
+        "src_col": "constructorId",
+        "dst_table": "constructors",
+        "dst_col": "constructorId"
+      },
+      {
+        "src_table": "qualifying",
+        "src_col": "raceId",
+        "dst_table": "races",
+        "dst_col": "raceId"
+      },
+      {
+        "src_table": "qualifying",
+        "src_col": "driverId",
+        "dst_table": "drivers",
+        "dst_col": "driverId"
+      },
+      {
+        "src_table": "qualifying",
+        "src_col": "constructorId",
+        "dst_table": "constructors",
+        "dst_col": "constructorId"
+      },
+      {
+        "src_table": "constructor_results",
+        "src_col": "raceId",
+        "dst_table": "races",
+        "dst_col": "raceId"
+      },
+      {
+        "src_table": "constructor_results",
+        "src_col": "constructorId",
+        "dst_table": "constructors",
+        "dst_col": "constructorId"
+      },
+      {
+        "src_table": "standings",
+        "src_col": "raceId",
+        "dst_table": "races",
+        "dst_col": "raceId"
+      },
+      {
+        "src_table": "standings",
+        "src_col": "driverId",
+        "dst_table": "drivers",
+        "dst_col": "driverId"
+      },
+      {
+        "src_table": "constructor_standings",
+        "src_col": "raceId",
+        "dst_table": "races",
+        "dst_col": "raceId"
+      },
+      {
+        "src_table": "constructor_standings",
+        "src_col": "constructorId",
+        "dst_table": "constructors",
+        "dst_col": "constructorId"
+      },
+      {
+        "src_table": "races",
+        "src_col": "circuitId",
+        "dst_table": "circuits",
+        "dst_col": "circuitId"
+      }
+    ],
+    "num_tables": 9,
+    "num_fk_edges": 13,
+    "is_regression": true,
+    "is_classification": false,
+    "priority_for_mi": true
+  },
+  {
+    "task_id": "rel-f1/driver-dnf",
+    "db_name": "rel-f1",
+    "task_name": "driver-dnf",
+    "task_type": "binary_classification",
+    "target_table": "drivers",
+    "target_col": "did_not_finish",
+    "eval_metric": "average_precision",
+    "published_gnn_metric": null,
+    "metric_name": "roc_auc",
+    "tables": [
+      {
+        "name": "results",
+        "columns": [
+          {
+            "col_name": "resultId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "raceId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "driverId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "constructorId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "number",
+            "dtype": "float64"
+          },
+          {
+            "col_name": "grid",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "position",
+            "dtype": "float64"
+          },
+          {
+            "col_name": "positionOrder",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "points",
+            "dtype": "float64"
+          },
+          {
+            "col_name": "laps",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "milliseconds",
+            "dtype": "float64"
+          },
+          {
+            "col_name": "fastestLap",
+            "dtype": "float64"
+          },
+          {
+            "col_name": "rank",
+            "dtype": "float64"
+          },
+          {
+            "col_name": "statusId",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "date",
+            "dtype": "datetime64[ns]"
+          }
+        ],
+        "row_count": 20323,
+        "pkey_col": "resultId",
+        "time_col": "date",
+        "parquet_path": "tables/rel-f1/results.parquet"
+      },
+      {
+        "name": "qualifying",
+        "columns": [
+          {
+            "col_name": "qualifyId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "raceId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "driverId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "constructorId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "number",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "position",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "date",
+            "dtype": "datetime64[ns]"
+          }
+        ],
+        "row_count": 4082,
+        "pkey_col": "qualifyId",
+        "time_col": "date",
+        "parquet_path": "tables/rel-f1/qualifying.parquet"
+      },
+      {
+        "name": "circuits",
+        "columns": [
+          {
+            "col_name": "circuitId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "circuitRef",
+            "dtype": "object"
+          },
+          {
+            "col_name": "name",
+            "dtype": "object"
+          },
+          {
+            "col_name": "location",
+            "dtype": "object"
+          },
+          {
+            "col_name": "country",
+            "dtype": "object"
+          },
+          {
+            "col_name": "lat",
+            "dtype": "float64"
+          },
+          {
+            "col_name": "lng",
+            "dtype": "float64"
+          },
+          {
+            "col_name": "alt",
+            "dtype": "float64"
+          }
+        ],
+        "row_count": 77,
+        "pkey_col": "circuitId",
+        "time_col": null,
+        "parquet_path": "tables/rel-f1/circuits.parquet"
+      },
+      {
+        "name": "constructor_results",
+        "columns": [
+          {
+            "col_name": "constructorResultsId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "raceId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "constructorId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "points",
+            "dtype": "float64"
+          },
+          {
+            "col_name": "date",
+            "dtype": "datetime64[ns]"
+          }
+        ],
+        "row_count": 9408,
+        "pkey_col": "constructorResultsId",
+        "time_col": "date",
+        "parquet_path": "tables/rel-f1/constructor_results.parquet"
+      },
+      {
+        "name": "constructors",
+        "columns": [
+          {
+            "col_name": "constructorId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "constructorRef",
+            "dtype": "object"
+          },
+          {
+            "col_name": "name",
+            "dtype": "object"
+          },
+          {
+            "col_name": "nationality",
+            "dtype": "object"
+          }
+        ],
+        "row_count": 211,
+        "pkey_col": "constructorId",
+        "time_col": null,
+        "parquet_path": "tables/rel-f1/constructors.parquet"
+      },
+      {
+        "name": "standings",
+        "columns": [
+          {
+            "col_name": "driverStandingsId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "raceId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "driverId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "points",
+            "dtype": "float64"
+          },
+          {
+            "col_name": "position",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "wins",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "date",
+            "dtype": "datetime64[ns]"
+          }
+        ],
+        "row_count": 28115,
+        "pkey_col": "driverStandingsId",
+        "time_col": "date",
+        "parquet_path": "tables/rel-f1/standings.parquet"
+      },
+      {
+        "name": "constructor_standings",
+        "columns": [
+          {
+            "col_name": "constructorStandingsId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "raceId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "constructorId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "points",
+            "dtype": "float64"
+          },
+          {
+            "col_name": "position",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "wins",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "date",
+            "dtype": "datetime64[ns]"
+          }
+        ],
+        "row_count": 10170,
+        "pkey_col": "constructorStandingsId",
+        "time_col": "date",
+        "parquet_path": "tables/rel-f1/constructor_standings.parquet"
+      },
+      {
+        "name": "drivers",
+        "columns": [
+          {
+            "col_name": "driverId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "driverRef",
+            "dtype": "object"
+          },
+          {
+            "col_name": "code",
+            "dtype": "object"
+          },
+          {
+            "col_name": "forename",
+            "dtype": "object"
+          },
+          {
+            "col_name": "surname",
+            "dtype": "object"
+          },
+          {
+            "col_name": "dob",
+            "dtype": "datetime64[ns]"
+          },
+          {
+            "col_name": "nationality",
+            "dtype": "object"
+          }
+        ],
+        "row_count": 857,
+        "pkey_col": "driverId",
+        "time_col": null,
+        "parquet_path": "tables/rel-f1/drivers.parquet"
+      },
+      {
+        "name": "races",
+        "columns": [
+          {
+            "col_name": "raceId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "year",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "round",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "circuitId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "name",
+            "dtype": "object"
+          },
+          {
+            "col_name": "date",
+            "dtype": "datetime64[ns]"
+          },
+          {
+            "col_name": "time",
+            "dtype": "object"
+          }
+        ],
+        "row_count": 820,
+        "pkey_col": "raceId",
+        "time_col": "date",
+        "parquet_path": "tables/rel-f1/races.parquet"
+      }
+    ],
+    "fk_edges": [
+      {
+        "src_table": "results",
+        "src_col": "raceId",
+        "dst_table": "races",
+        "dst_col": "raceId"
+      },
+      {
+        "src_table": "results",
+        "src_col": "driverId",
+        "dst_table": "drivers",
+        "dst_col": "driverId"
+      },
+      {
+        "src_table": "results",
+        "src_col": "constructorId",
+        "dst_table": "constructors",
+        "dst_col": "constructorId"
+      },
+      {
+        "src_table": "qualifying",
+        "src_col": "raceId",
+        "dst_table": "races",
+        "dst_col": "raceId"
+      },
+      {
+        "src_table": "qualifying",
+        "src_col": "driverId",
+        "dst_table": "drivers",
+        "dst_col": "driverId"
+      },
+      {
+        "src_table": "qualifying",
+        "src_col": "constructorId",
+        "dst_table": "constructors",
+        "dst_col": "constructorId"
+      },
+      {
+        "src_table": "constructor_results",
+        "src_col": "raceId",
+        "dst_table": "races",
+        "dst_col": "raceId"
+      },
+      {
+        "src_table": "constructor_results",
+        "src_col": "constructorId",
+        "dst_table": "constructors",
+        "dst_col": "constructorId"
+      },
+      {
+        "src_table": "standings",
+        "src_col": "raceId",
+        "dst_table": "races",
+        "dst_col": "raceId"
+      },
+      {
+        "src_table": "standings",
+        "src_col": "driverId",
+        "dst_table": "drivers",
+        "dst_col": "driverId"
+      },
+      {
+        "src_table": "constructor_standings",
+        "src_col": "raceId",
+        "dst_table": "races",
+        "dst_col": "raceId"
+      },
+      {
+        "src_table": "constructor_standings",
+        "src_col": "constructorId",
+        "dst_table": "constructors",
+        "dst_col": "constructorId"
+      },
+      {
+        "src_table": "races",
+        "src_col": "circuitId",
+        "dst_table": "circuits",
+        "dst_col": "circuitId"
+      }
+    ],
+    "num_tables": 9,
+    "num_fk_edges": 13,
+    "is_regression": false,
+    "is_classification": true,
+    "priority_for_mi": true
+  },
+  {
+    "task_id": "rel-f1/driver-top3",
+    "db_name": "rel-f1",
+    "task_name": "driver-top3",
+    "task_type": "binary_classification",
+    "target_table": "drivers",
+    "target_col": "qualifying",
+    "eval_metric": "average_precision",
+    "published_gnn_metric": null,
+    "metric_name": "roc_auc",
+    "tables": [
+      {
+        "name": "results",
+        "columns": [
+          {
+            "col_name": "resultId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "raceId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "driverId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "constructorId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "number",
+            "dtype": "float64"
+          },
+          {
+            "col_name": "grid",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "position",
+            "dtype": "float64"
+          },
+          {
+            "col_name": "positionOrder",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "points",
+            "dtype": "float64"
+          },
+          {
+            "col_name": "laps",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "milliseconds",
+            "dtype": "float64"
+          },
+          {
+            "col_name": "fastestLap",
+            "dtype": "float64"
+          },
+          {
+            "col_name": "rank",
+            "dtype": "float64"
+          },
+          {
+            "col_name": "statusId",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "date",
+            "dtype": "datetime64[ns]"
+          }
+        ],
+        "row_count": 20323,
+        "pkey_col": "resultId",
+        "time_col": "date",
+        "parquet_path": "tables/rel-f1/results.parquet"
+      },
+      {
+        "name": "qualifying",
+        "columns": [
+          {
+            "col_name": "qualifyId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "raceId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "driverId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "constructorId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "number",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "position",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "date",
+            "dtype": "datetime64[ns]"
+          }
+        ],
+        "row_count": 4082,
+        "pkey_col": "qualifyId",
+        "time_col": "date",
+        "parquet_path": "tables/rel-f1/qualifying.parquet"
+      },
+      {
+        "name": "circuits",
+        "columns": [
+          {
+            "col_name": "circuitId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "circuitRef",
+            "dtype": "object"
+          },
+          {
+            "col_name": "name",
+            "dtype": "object"
+          },
+          {
+            "col_name": "location",
+            "dtype": "object"
+          },
+          {
+            "col_name": "country",
+            "dtype": "object"
+          },
+          {
+            "col_name": "lat",
+            "dtype": "float64"
+          },
+          {
+            "col_name": "lng",
+            "dtype": "float64"
+          },
+          {
+            "col_name": "alt",
+            "dtype": "float64"
+          }
+        ],
+        "row_count": 77,
+        "pkey_col": "circuitId",
+        "time_col": null,
+        "parquet_path": "tables/rel-f1/circuits.parquet"
+      },
+      {
+        "name": "constructor_results",
+        "columns": [
+          {
+            "col_name": "constructorResultsId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "raceId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "constructorId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "points",
+            "dtype": "float64"
+          },
+          {
+            "col_name": "date",
+            "dtype": "datetime64[ns]"
+          }
+        ],
+        "row_count": 9408,
+        "pkey_col": "constructorResultsId",
+        "time_col": "date",
+        "parquet_path": "tables/rel-f1/constructor_results.parquet"
+      },
+      {
+        "name": "constructors",
+        "columns": [
+          {
+            "col_name": "constructorId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "constructorRef",
+            "dtype": "object"
+          },
+          {
+            "col_name": "name",
+            "dtype": "object"
+          },
+          {
+            "col_name": "nationality",
+            "dtype": "object"
+          }
+        ],
+        "row_count": 211,
+        "pkey_col": "constructorId",
+        "time_col": null,
+        "parquet_path": "tables/rel-f1/constructors.parquet"
+      },
+      {
+        "name": "standings",
+        "columns": [
+          {
+            "col_name": "driverStandingsId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "raceId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "driverId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "points",
+            "dtype": "float64"
+          },
+          {
+            "col_name": "position",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "wins",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "date",
+            "dtype": "datetime64[ns]"
+          }
+        ],
+        "row_count": 28115,
+        "pkey_col": "driverStandingsId",
+        "time_col": "date",
+        "parquet_path": "tables/rel-f1/standings.parquet"
+      },
+      {
+        "name": "constructor_standings",
+        "columns": [
+          {
+            "col_name": "constructorStandingsId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "raceId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "constructorId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "points",
+            "dtype": "float64"
+          },
+          {
+            "col_name": "position",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "wins",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "date",
+            "dtype": "datetime64[ns]"
+          }
+        ],
+        "row_count": 10170,
+        "pkey_col": "constructorStandingsId",
+        "time_col": "date",
+        "parquet_path": "tables/rel-f1/constructor_standings.parquet"
+      },
+      {
+        "name": "drivers",
+        "columns": [
+          {
+            "col_name": "driverId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "driverRef",
+            "dtype": "object"
+          },
+          {
+            "col_name": "code",
+            "dtype": "object"
+          },
+          {
+            "col_name": "forename",
+            "dtype": "object"
+          },
+          {
+            "col_name": "surname",
+            "dtype": "object"
+          },
+          {
+            "col_name": "dob",
+            "dtype": "datetime64[ns]"
+          },
+          {
+            "col_name": "nationality",
+            "dtype": "object"
+          }
+        ],
+        "row_count": 857,
+        "pkey_col": "driverId",
+        "time_col": null,
+        "parquet_path": "tables/rel-f1/drivers.parquet"
+      },
+      {
+        "name": "races",
+        "columns": [
+          {
+            "col_name": "raceId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "year",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "round",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "circuitId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "name",
+            "dtype": "object"
+          },
+          {
+            "col_name": "date",
+            "dtype": "datetime64[ns]"
+          },
+          {
+            "col_name": "time",
+            "dtype": "object"
+          }
+        ],
+        "row_count": 820,
+        "pkey_col": "raceId",
+        "time_col": "date",
+        "parquet_path": "tables/rel-f1/races.parquet"
+      }
+    ],
+    "fk_edges": [
+      {
+        "src_table": "results",
+        "src_col": "raceId",
+        "dst_table": "races",
+        "dst_col": "raceId"
+      },
+      {
+        "src_table": "results",
+        "src_col": "driverId",
+        "dst_table": "drivers",
+        "dst_col": "driverId"
+      },
+      {
+        "src_table": "results",
+        "src_col": "constructorId",
+        "dst_table": "constructors",
+        "dst_col": "constructorId"
+      },
+      {
+        "src_table": "qualifying",
+        "src_col": "raceId",
+        "dst_table": "races",
+        "dst_col": "raceId"
+      },
+      {
+        "src_table": "qualifying",
+        "src_col": "driverId",
+        "dst_table": "drivers",
+        "dst_col": "driverId"
+      },
+      {
+        "src_table": "qualifying",
+        "src_col": "constructorId",
+        "dst_table": "constructors",
+        "dst_col": "constructorId"
+      },
+      {
+        "src_table": "constructor_results",
+        "src_col": "raceId",
+        "dst_table": "races",
+        "dst_col": "raceId"
+      },
+      {
+        "src_table": "constructor_results",
+        "src_col": "constructorId",
+        "dst_table": "constructors",
+        "dst_col": "constructorId"
+      },
+      {
+        "src_table": "standings",
+        "src_col": "raceId",
+        "dst_table": "races",
+        "dst_col": "raceId"
+      },
+      {
+        "src_table": "standings",
+        "src_col": "driverId",
+        "dst_table": "drivers",
+        "dst_col": "driverId"
+      },
+      {
+        "src_table": "constructor_standings",
+        "src_col": "raceId",
+        "dst_table": "races",
+        "dst_col": "raceId"
+      },
+      {
+        "src_table": "constructor_standings",
+        "src_col": "constructorId",
+        "dst_table": "constructors",
+        "dst_col": "constructorId"
+      },
+      {
+        "src_table": "races",
+        "src_col": "circuitId",
+        "dst_table": "circuits",
+        "dst_col": "circuitId"
+      }
+    ],
+    "num_tables": 9,
+    "num_fk_edges": 13,
+    "is_regression": false,
+    "is_classification": true,
+    "priority_for_mi": true
+  },
+  {
+    "task_id": "rel-f1/driver-circuit-compete",
+    "db_name": "rel-f1",
+    "task_name": "driver-circuit-compete",
+    "task_type": "link_prediction",
+    "target_table": null,
+    "target_col": "circuitId",
+    "eval_metric": "link_prediction_precision",
+    "published_gnn_metric": 76.18,
+    "metric_name": "link_prediction_map",
+    "tables": [
+      {
+        "name": "results",
+        "columns": [
+          {
+            "col_name": "resultId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "raceId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "driverId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "constructorId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "number",
+            "dtype": "float64"
+          },
+          {
+            "col_name": "grid",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "position",
+            "dtype": "float64"
+          },
+          {
+            "col_name": "positionOrder",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "points",
+            "dtype": "float64"
+          },
+          {
+            "col_name": "laps",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "milliseconds",
+            "dtype": "float64"
+          },
+          {
+            "col_name": "fastestLap",
+            "dtype": "float64"
+          },
+          {
+            "col_name": "rank",
+            "dtype": "float64"
+          },
+          {
+            "col_name": "statusId",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "date",
+            "dtype": "datetime64[ns]"
+          }
+        ],
+        "row_count": 20323,
+        "pkey_col": "resultId",
+        "time_col": "date",
+        "parquet_path": "tables/rel-f1/results.parquet"
+      },
+      {
+        "name": "qualifying",
+        "columns": [
+          {
+            "col_name": "qualifyId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "raceId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "driverId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "constructorId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "number",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "position",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "date",
+            "dtype": "datetime64[ns]"
+          }
+        ],
+        "row_count": 4082,
+        "pkey_col": "qualifyId",
+        "time_col": "date",
+        "parquet_path": "tables/rel-f1/qualifying.parquet"
+      },
+      {
+        "name": "circuits",
+        "columns": [
+          {
+            "col_name": "circuitId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "circuitRef",
+            "dtype": "object"
+          },
+          {
+            "col_name": "name",
+            "dtype": "object"
+          },
+          {
+            "col_name": "location",
+            "dtype": "object"
+          },
+          {
+            "col_name": "country",
+            "dtype": "object"
+          },
+          {
+            "col_name": "lat",
+            "dtype": "float64"
+          },
+          {
+            "col_name": "lng",
+            "dtype": "float64"
+          },
+          {
+            "col_name": "alt",
+            "dtype": "float64"
+          }
+        ],
+        "row_count": 77,
+        "pkey_col": "circuitId",
+        "time_col": null,
+        "parquet_path": "tables/rel-f1/circuits.parquet"
+      },
+      {
+        "name": "constructor_results",
+        "columns": [
+          {
+            "col_name": "constructorResultsId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "raceId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "constructorId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "points",
+            "dtype": "float64"
+          },
+          {
+            "col_name": "date",
+            "dtype": "datetime64[ns]"
+          }
+        ],
+        "row_count": 9408,
+        "pkey_col": "constructorResultsId",
+        "time_col": "date",
+        "parquet_path": "tables/rel-f1/constructor_results.parquet"
+      },
+      {
+        "name": "constructors",
+        "columns": [
+          {
+            "col_name": "constructorId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "constructorRef",
+            "dtype": "object"
+          },
+          {
+            "col_name": "name",
+            "dtype": "object"
+          },
+          {
+            "col_name": "nationality",
+            "dtype": "object"
+          }
+        ],
+        "row_count": 211,
+        "pkey_col": "constructorId",
+        "time_col": null,
+        "parquet_path": "tables/rel-f1/constructors.parquet"
+      },
+      {
+        "name": "standings",
+        "columns": [
+          {
+            "col_name": "driverStandingsId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "raceId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "driverId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "points",
+            "dtype": "float64"
+          },
+          {
+            "col_name": "position",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "wins",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "date",
+            "dtype": "datetime64[ns]"
+          }
+        ],
+        "row_count": 28115,
+        "pkey_col": "driverStandingsId",
+        "time_col": "date",
+        "parquet_path": "tables/rel-f1/standings.parquet"
+      },
+      {
+        "name": "constructor_standings",
+        "columns": [
+          {
+            "col_name": "constructorStandingsId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "raceId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "constructorId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "points",
+            "dtype": "float64"
+          },
+          {
+            "col_name": "position",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "wins",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "date",
+            "dtype": "datetime64[ns]"
+          }
+        ],
+        "row_count": 10170,
+        "pkey_col": "constructorStandingsId",
+        "time_col": "date",
+        "parquet_path": "tables/rel-f1/constructor_standings.parquet"
+      },
+      {
+        "name": "drivers",
+        "columns": [
+          {
+            "col_name": "driverId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "driverRef",
+            "dtype": "object"
+          },
+          {
+            "col_name": "code",
+            "dtype": "object"
+          },
+          {
+            "col_name": "forename",
+            "dtype": "object"
+          },
+          {
+            "col_name": "surname",
+            "dtype": "object"
+          },
+          {
+            "col_name": "dob",
+            "dtype": "datetime64[ns]"
+          },
+          {
+            "col_name": "nationality",
+            "dtype": "object"
+          }
+        ],
+        "row_count": 857,
+        "pkey_col": "driverId",
+        "time_col": null,
+        "parquet_path": "tables/rel-f1/drivers.parquet"
+      },
+      {
+        "name": "races",
+        "columns": [
+          {
+            "col_name": "raceId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "year",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "round",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "circuitId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "name",
+            "dtype": "object"
+          },
+          {
+            "col_name": "date",
+            "dtype": "datetime64[ns]"
+          },
+          {
+            "col_name": "time",
+            "dtype": "object"
+          }
+        ],
+        "row_count": 820,
+        "pkey_col": "raceId",
+        "time_col": "date",
+        "parquet_path": "tables/rel-f1/races.parquet"
+      }
+    ],
+    "fk_edges": [
+      {
+        "src_table": "results",
+        "src_col": "raceId",
+        "dst_table": "races",
+        "dst_col": "raceId"
+      },
+      {
+        "src_table": "results",
+        "src_col": "driverId",
+        "dst_table": "drivers",
+        "dst_col": "driverId"
+      },
+      {
+        "src_table": "results",
+        "src_col": "constructorId",
+        "dst_table": "constructors",
+        "dst_col": "constructorId"
+      },
+      {
+        "src_table": "qualifying",
+        "src_col": "raceId",
+        "dst_table": "races",
+        "dst_col": "raceId"
+      },
+      {
+        "src_table": "qualifying",
+        "src_col": "driverId",
+        "dst_table": "drivers",
+        "dst_col": "driverId"
+      },
+      {
+        "src_table": "qualifying",
+        "src_col": "constructorId",
+        "dst_table": "constructors",
+        "dst_col": "constructorId"
+      },
+      {
+        "src_table": "constructor_results",
+        "src_col": "raceId",
+        "dst_table": "races",
+        "dst_col": "raceId"
+      },
+      {
+        "src_table": "constructor_results",
+        "src_col": "constructorId",
+        "dst_table": "constructors",
+        "dst_col": "constructorId"
+      },
+      {
+        "src_table": "standings",
+        "src_col": "raceId",
+        "dst_table": "races",
+        "dst_col": "raceId"
+      },
+      {
+        "src_table": "standings",
+        "src_col": "driverId",
+        "dst_table": "drivers",
+        "dst_col": "driverId"
+      },
+      {
+        "src_table": "constructor_standings",
+        "src_col": "raceId",
+        "dst_table": "races",
+        "dst_col": "raceId"
+      },
+      {
+        "src_table": "constructor_standings",
+        "src_col": "constructorId",
+        "dst_table": "constructors",
+        "dst_col": "constructorId"
+      },
+      {
+        "src_table": "races",
+        "src_col": "circuitId",
+        "dst_table": "circuits",
+        "dst_col": "circuitId"
+      }
+    ],
+    "num_tables": 9,
+    "num_fk_edges": 13,
+    "is_regression": false,
+    "is_classification": false,
+    "priority_for_mi": false
+  },
+  {
+    "task_id": "rel-f1/results-position",
+    "db_name": "rel-f1",
+    "task_name": "results-position",
+    "task_type": "regression",
+    "target_table": "results",
+    "target_col": "position",
+    "eval_metric": "r2",
+    "published_gnn_metric": null,
+    "metric_name": "mae",
+    "tables": [
+      {
+        "name": "results",
+        "columns": [
+          {
+            "col_name": "resultId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "raceId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "driverId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "constructorId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "number",
+            "dtype": "float64"
+          },
+          {
+            "col_name": "grid",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "position",
+            "dtype": "float64"
+          },
+          {
+            "col_name": "positionOrder",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "points",
+            "dtype": "float64"
+          },
+          {
+            "col_name": "laps",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "milliseconds",
+            "dtype": "float64"
+          },
+          {
+            "col_name": "fastestLap",
+            "dtype": "float64"
+          },
+          {
+            "col_name": "rank",
+            "dtype": "float64"
+          },
+          {
+            "col_name": "statusId",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "date",
+            "dtype": "datetime64[ns]"
+          }
+        ],
+        "row_count": 20323,
+        "pkey_col": "resultId",
+        "time_col": "date",
+        "parquet_path": "tables/rel-f1/results.parquet"
+      },
+      {
+        "name": "qualifying",
+        "columns": [
+          {
+            "col_name": "qualifyId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "raceId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "driverId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "constructorId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "number",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "position",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "date",
+            "dtype": "datetime64[ns]"
+          }
+        ],
+        "row_count": 4082,
+        "pkey_col": "qualifyId",
+        "time_col": "date",
+        "parquet_path": "tables/rel-f1/qualifying.parquet"
+      },
+      {
+        "name": "circuits",
+        "columns": [
+          {
+            "col_name": "circuitId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "circuitRef",
+            "dtype": "object"
+          },
+          {
+            "col_name": "name",
+            "dtype": "object"
+          },
+          {
+            "col_name": "location",
+            "dtype": "object"
+          },
+          {
+            "col_name": "country",
+            "dtype": "object"
+          },
+          {
+            "col_name": "lat",
+            "dtype": "float64"
+          },
+          {
+            "col_name": "lng",
+            "dtype": "float64"
+          },
+          {
+            "col_name": "alt",
+            "dtype": "float64"
+          }
+        ],
+        "row_count": 77,
+        "pkey_col": "circuitId",
+        "time_col": null,
+        "parquet_path": "tables/rel-f1/circuits.parquet"
+      },
+      {
+        "name": "constructor_results",
+        "columns": [
+          {
+            "col_name": "constructorResultsId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "raceId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "constructorId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "points",
+            "dtype": "float64"
+          },
+          {
+            "col_name": "date",
+            "dtype": "datetime64[ns]"
+          }
+        ],
+        "row_count": 9408,
+        "pkey_col": "constructorResultsId",
+        "time_col": "date",
+        "parquet_path": "tables/rel-f1/constructor_results.parquet"
+      },
+      {
+        "name": "constructors",
+        "columns": [
+          {
+            "col_name": "constructorId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "constructorRef",
+            "dtype": "object"
+          },
+          {
+            "col_name": "name",
+            "dtype": "object"
+          },
+          {
+            "col_name": "nationality",
+            "dtype": "object"
+          }
+        ],
+        "row_count": 211,
+        "pkey_col": "constructorId",
+        "time_col": null,
+        "parquet_path": "tables/rel-f1/constructors.parquet"
+      },
+      {
+        "name": "standings",
+        "columns": [
+          {
+            "col_name": "driverStandingsId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "raceId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "driverId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "points",
+            "dtype": "float64"
+          },
+          {
+            "col_name": "position",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "wins",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "date",
+            "dtype": "datetime64[ns]"
+          }
+        ],
+        "row_count": 28115,
+        "pkey_col": "driverStandingsId",
+        "time_col": "date",
+        "parquet_path": "tables/rel-f1/standings.parquet"
+      },
+      {
+        "name": "constructor_standings",
+        "columns": [
+          {
+            "col_name": "constructorStandingsId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "raceId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "constructorId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "points",
+            "dtype": "float64"
+          },
+          {
+            "col_name": "position",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "wins",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "date",
+            "dtype": "datetime64[ns]"
+          }
+        ],
+        "row_count": 10170,
+        "pkey_col": "constructorStandingsId",
+        "time_col": "date",
+        "parquet_path": "tables/rel-f1/constructor_standings.parquet"
+      },
+      {
+        "name": "drivers",
+        "columns": [
+          {
+            "col_name": "driverId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "driverRef",
+            "dtype": "object"
+          },
+          {
+            "col_name": "code",
+            "dtype": "object"
+          },
+          {
+            "col_name": "forename",
+            "dtype": "object"
+          },
+          {
+            "col_name": "surname",
+            "dtype": "object"
+          },
+          {
+            "col_name": "dob",
+            "dtype": "datetime64[ns]"
+          },
+          {
+            "col_name": "nationality",
+            "dtype": "object"
+          }
+        ],
+        "row_count": 857,
+        "pkey_col": "driverId",
+        "time_col": null,
+        "parquet_path": "tables/rel-f1/drivers.parquet"
+      },
+      {
+        "name": "races",
+        "columns": [
+          {
+            "col_name": "raceId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "year",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "round",
+            "dtype": "int64"
+          },
+          {
+            "col_name": "circuitId",
+            "dtype": "Int64"
+          },
+          {
+            "col_name": "name",
+            "dtype": "object"
+          },
+          {
+            "col_name": "date",
+            "dtype": "datetime64[ns]"
+          },
+          {
+            "col_name": "time",
+            "dtype": "object"
+          }
+        ],
+        "row_count": 820,
+        "pkey_col": "raceId",
+        "time_col": "date",
+        "parquet_path": "tables/rel-f1/races.parquet"
+      }
+    ],
+    "fk_edges": [
+      {
+        "src_table": "results",
+        "src_col": "raceId",
+        "dst_table": "races",
+        "dst_col": "raceId"
+      },
+      {
+        "src_table": "results",
+        "src_col": "driverId",
+        "dst_table": "drivers",
+        "dst_col": "driverId"
+      },
+      {
+        "src_table": "results",
+        "src_col": "constructorId",
+        "dst_table": "constructors",
+        "dst_col": "constructorId"
+      },
+      {
+        "src_table": "qualifying",
+        "src_col": "raceId",
+        "dst_table": "races",
+        "dst_col": "raceId"
+      },
+      {
+        "src_table": "qualifying",
+        "src_col": "driverId",
+        "dst_table": "drivers",
+        "dst_col": "driverId"
+      },
+      {
+        "src_table": "qualifying",
+        "src_col": "constructorId",
+        "dst_table": "constructors",
+        "dst_col": "constructorId"
+      },
+      {
+        "src_table": "constructor_results",
+        "src_col": "raceId",
+        "dst_table": "races",
+        "dst_col": "raceId"
+      },
+      {
+        "src_table": "constructor_results",
+        "src_col": "constructorId",
+        "dst_table": "constructors",
+        "dst_col": "constructorId"
+      },
+      {
+        "src_table": "standings",
+        "src_col": "raceId",
+        "dst_table": "races",
+        "dst_col": "raceId"
+      },
+      {
+        "src_table": "standings",
+        "src_col": "driverId",
+        "dst_table": "drivers",
+        "dst_col": "driverId"
+      },
+      {
+        "src_table": "constructor_standings",
+        "src_col": "raceId",
+        "dst_table": "races",
+        "dst_col": "raceId"
+      },
+      {
+        "src_table": "constructor_standings",
+        "src_col": "constructorId",
+        "dst_table": "constructors",
+        "dst_col": "constructorId"
+      },
+      {
+        "src_table": "races",
+        "src_col": "circuitId",
+        "dst_table": "circuits",
+        "dst_col": "circuitId"
+      }
+    ],
+    "num_tables": 9,
+    "num_fk_edges": 13,
+    "is_regression": true,
+    "is_classification": false,
+    "priority_for_mi": true
+  }
+]

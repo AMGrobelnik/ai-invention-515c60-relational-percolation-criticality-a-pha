@@ -1,0 +1,102 @@
+\begin{thebibliography}{13}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Akansha(2024)]{Akansha2024}
+S.~Akansha.
+\newblock Over-squashing in graph neural networks: A comprehensive survey.
+\newblock \emph{Neurocomputing}, 642:\penalty0 130389, 2024.
+\newblock \doi{10.48550/arXiv.2308.15568}.
+
+\bibitem[Alon and Yahav(2020)]{Alon2020}
+Uri Alon and Eran Yahav.
+\newblock On the bottleneck of graph neural networks and its practical
+  implications.
+\newblock In \emph{International Conference on Learning Representations}, 2020.
+
+\bibitem[Chen et~al.(2025)Chen, Kanatsoulis, and Leskovec]{Chen2025}
+Tianlang Chen, Charilaos~I. Kanatsoulis, and J.~Leskovec.
+\newblock Relgnn: Composite message passing for relational deep learning.
+\newblock In \emph{International Conference on Machine Learning}, 2025.
+\newblock \doi{10.48550/arXiv.2502.06784}.
+
+\bibitem[Fey et~al.(2024)Fey, Hu, Huang, Lenssen, Ranjan, Robinson, Ying, You,
+  and Leskovec]{Fey2024}
+Matthias Fey, Weihua Hu, Kexin Huang, J.~E. Lenssen, Rishabh Ranjan, Joshua
+  Robinson, Rex Ying, Jiaxuan You, and J.~Leskovec.
+\newblock Position: Relational deep learning -- graph representation learning
+  on relational databases.
+\newblock In \emph{International Conference on Machine Learning}, pages
+  13592--13607, 2024.
+
+\bibitem[Giovanni et~al.(2023)Giovanni, Giusti, Barbero, Luise, Lio', and
+  Bronstein]{Giovanni2023}
+Francesco~Di Giovanni, Lorenzo Giusti, Federico Barbero, Giulia Luise, Pietro
+  Lio', and Michael~M. Bronstein.
+\newblock On over-squashing in message passing neural networks: The impact of
+  width, depth, and topology.
+\newblock In \emph{International Conference on Machine Learning}, 2023.
+\newblock \doi{10.48550/arXiv.2302.02941}.
+
+\bibitem[Ke et~al.(2017)Ke, Meng, Finley, Wang, Chen, Ma, Ye, and Liu]{Ke2017}
+Guolin Ke, Qi~Meng, Thomas Finley, Taifeng Wang, Wei Chen, Weidong Ma, Qiwei
+  Ye, and Tie-Yan Liu.
+\newblock Lightgbm: A highly efficient gradient boosting decision tree.
+\newblock In \emph{Neural Information Processing Systems}, pages 3146--3154,
+  2017.
+
+\bibitem[Polyanskiy and Wu(2015)]{Polyanskiy2015}
+Yury Polyanskiy and Yihong Wu.
+\newblock Strong data-processing inequalities for channels and bayesian
+  networks.
+\newblock \emph{Lecture Notes in Mathematics}, pages 211--249, 2015.
+\newblock \doi{10.1007/978-1-4939-7005-6_7}.
+
+\bibitem[Robinson et~al.(2024)Robinson, Ranjan, Hu, Huang, Han, Dobles, Fey,
+  Lenssen, Yuan, Zhang, He, and Leskovec]{Robinson2024}
+Joshua Robinson, Rishabh Ranjan, Weihua Hu, Kexin Huang, Jiaqi Han, Alejandro
+  Dobles, Matthias Fey, J.~E. Lenssen, Yiwen Yuan, Zecheng Zhang, Xinwei He,
+  and J.~Leskovec.
+\newblock Relbench: A benchmark for deep learning on relational databases.
+\newblock In \emph{Neural Information Processing Systems}, 2024.
+\newblock \doi{10.48550/arXiv.2407.20060}.
+
+\bibitem[Topping et~al.(2021)Topping, Giovanni, Chamberlain, Dong, and
+  Bronstein]{Topping2021}
+Jake Topping, Francesco~Di Giovanni, B.~Chamberlain, Xiaowen Dong, and
+  M.~Bronstein.
+\newblock Understanding over-squashing and bottlenecks on graphs via curvature.
+\newblock In \emph{International Conference on Learning Representations}, 2021.
+
+\bibitem[Villegas et~al.(2022)Villegas, Gili, Caldarelli, and
+  Gabrielli]{Villegas2022}
+Pablo Villegas, T.~Gili, G.~Caldarelli, and A.~Gabrielli.
+\newblock Laplacian renormalization group for heterogeneous networks.
+\newblock \emph{Nature Physics}, 19:\penalty0 445--450, 2022.
+\newblock \doi{10.1038/s41567-022-01866-8}.
+
+\bibitem[Wu and Fischer(2020)]{Wu2020}
+Tailin Wu and Ian~S. Fischer.
+\newblock Phase transitions for the information bottleneck in representation
+  learning.
+\newblock In \emph{International Conference on Learning Representations}, 2020.
+
+\bibitem[Wu et~al.(2019)Wu, Fischer, Chuang, and Tegmark]{Wu2019}
+Tailin Wu, Ian Fischer, Isaac~L. Chuang, and Max Tegmark.
+\newblock Learnability for the information bottleneck.
+\newblock In \emph{Conference on Uncertainty in Artificial Intelligence}, 2019.
+\newblock \doi{10.3390/e21100924}.
+
+\bibitem[Yuan et~al.(2024)Yuan, Zhang, He, Nitta, Hu, Wang, Shah, Huang,
+  Stojanovic, Krumholz, Lenssen, Leskovec, and Fey]{Yuan2024}
+Yiwen Yuan, Zecheng Zhang, Xinwei He, Akihiro Nitta, Weihua Hu, Dong Wang,
+  Manan Shah, Shenyang Huang, Blaz Stojanovic, Alan Krumholz, J.~E. Lenssen,
+  J.~Leskovec, and Matthias Fey.
+\newblock Contextgnn: Beyond two-tower recommendation systems.
+\newblock In \emph{International Conference on Learning Representations}, 2024.
+\newblock \doi{10.48550/arXiv.2411.19513}.
+
+\end{thebibliography}

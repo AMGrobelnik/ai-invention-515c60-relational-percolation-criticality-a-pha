@@ -1,0 +1,12 @@
+[project]
+name = "eval_rpc_hypothesis"
+version = "0.1.0"
+requires-python = ">=3.10,<3.12"
+dependencies = [
+    "loguru>=0.7.0",
+    "numpy>=1.24,<2.0",
+    "scipy>=1.11",
+    "pingouin>=0.5.4",
+    "pandas>=2.0",
+    "psutil>=5.9",
+]

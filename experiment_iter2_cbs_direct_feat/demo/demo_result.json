@@ -1,0 +1,13 @@
+{
+  "id": "exp_id2_it2__claude-sonnet-4-6",
+  "type": "code",
+  "title": "CBS Direct Feature Augmentation: Sub-Critical vs Super-Critical Task Validation",
+  "summary": "Demonstrates the Relational Percolation Criticality (RPC) hypothesis validation using pre-computed LightGBM experiment results across 8 RelBench tasks (rel-f1, rel-amazon, rel-stack, rel-ratebeer, rel-trial). Loads mini_demo_data.json containing per-task CBS feature augmentation results, then re-runs the statistical analysis pipeline: group comparisons (sub-critical vs super-critical), Mann-Whitney U test, Spearman \u03c1 between percolation deficit and \u0394_CBS. Produces two visualizations: a bar chart of \u0394_CBS per task colored by criticality, and a scatter plot of percolation deficit vs \u0394_CBS. Results: 5 sub-critical tasks (mean \u0394_CBS=0.050) vs 3 super-critical tasks (mean \u0394_CBS=0.019); p=0.227 (not significant); partial RPC support limited by small sample size.",
+  "original_path": "/ai-inventor/aii_pipeline/runs/run__20260305_034133/3_invention_loop/iter_2/gen_art/exp_id2_it2__claude-sonnet-4-6",
+  "demo_path": "/ai-inventor/aii_pipeline/runs/run__20260305_034133/4_gen_paper_repo/exp_id2_it2__claude-sonnet-4-6",
+  "out_expected_files": {
+    "notebook": "code_demo.ipynb",
+    "mini_data_file": "mini_demo_data.json"
+  },
+  "notebook_path": "/ai-inventor/aii_pipeline/runs/run__20260305_034133/4_gen_paper_repo/exp_id2_it2__claude-sonnet-4-6/method_code_demo.ipynb"
+}

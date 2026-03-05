@@ -1,0 +1,299 @@
+{
+  "metadata": {
+    "method_name": "CBS Direct Feature Augmentation",
+    "experiment": "Sub-Critical vs Super-Critical Task Validation for RPC Hypothesis",
+    "description": "LightGBM trained on (1) baseline = target-table-only features, (2) CBS-augmented = baseline + upstream tables joined via direct FK shortcuts. Δ_CBS = relative metric improvement from CBS. Percolation ...",
+    "hyperparameters": {
+      "n_estimators": 300,
+      "learning_rate": 0.05,
+      "num_leaves": 31,
+      "sample_n": 2000,
+      "test_size": 0.2,
+      "random_state": 42
+    },
+    "percolation_thresholds": {
+      "rel-amazon": 0.5,
+      "rel-trial": 0.1,
+      "rel-stack": 0.2,
+      "rel-ratebeer": 0.33,
+      "rel-f1": 0.2
+    },
+    "task_results": [
+      {
+        "task_id": "rel-f1/results-position",
+        "db": "rel-f1",
+        "task_type": "regression",
+        "sub_critical_flag": true,
+        "expected_criticality": "sub_critical",
+        "classification_matches_prior": true,
+        "percolation_deficit": 0.19479335327414435,
+        "min_bottleneck_weight": 0.0052066467258556695,
+        "p_c": 0.2,
+        "mi_edge_weights": {
+          "races": 0.0052066467258556695,
+          "drivers": 0.10596100624114263,
+          "constructors": 0.08389846690877323,
+          "circuits_via_races": 0.0
+        },
+        "n_total": 2000,
+        "n_train": 1600,
+        "n_val": 400,
+        "n_baseline_features": 9,
+        "n_cbs_features": 29,
+        "baseline_metric": 1.9091439194628874,
+        "cbs_metric": 1.9077677264379316,
+        "delta_cbs": 0.0007208429971811735,
+        "metric_name": "MAE",
+        "metric_direction": "lower_is_better",
+        "upstream_tables_used": [
+          "races",
+          "drivers",
+          "constructors"
+        ],
+        "elapsed_seconds": 1.7828431129455566
+      },
+      {
+        "task_id": "rel-amazon/review-rating",
+        "db": "rel-amazon",
+        "task_type": "regression",
+        "sub_critical_flag": true,
+        "expected_criticality": "sub_critical",
+        "classification_matches_prior": true,
+        "percolation_deficit": 0.5,
+        "min_bottleneck_weight": 0.0,
+        "p_c": 0.5,
+        "mi_edge_weights": {
+          "customer": 0.0,
+          "product": 0.04713043189764163
+        },
+        "n_total": 1498,
+        "n_train": 1198,
+        "n_val": 300,
+        "n_baseline_features": 4,
+        "n_cbs_features": 6,
+        "baseline_metric": 0.6470874250483611,
+        "cbs_metric": 0.6461661604061323,
+        "delta_cbs": 0.0014237096975883996,
+        "metric_name": "MAE",
+        "metric_direction": "lower_is_better",
+        "upstream_tables_used": [
+          "customer",
+          "product"
+        ],
+        "elapsed_seconds": 0.8020370006561279
+      },
+      {
+        "task_id": "rel-stack/post-votes",
+        "db": "rel-stack",
+        "task_type": "regression",
+        "sub_critical_flag": true,
+        "expected_criticality": "sub_critical",
+        "classification_matches_prior": true,
+        "percolation_deficit": 0.16496200535035083,
+        "min_bottleneck_weight": 0.03503799464964919,
+        "p_c": 0.2,
+        "mi_edge_weights": {
+          "users": 0.03503799464964919,
+          "comments": 0.055072778419550925
+        },
+        "n_total": 2000,
+        "n_train": 1600,
+        "n_val": 400,
+        "n_baseline_features": 6,
+        "n_cbs_features": 19,
+        "baseline_metric": 0.05,
+        "cbs_metric": 0.05,
+        "delta_cbs": 0.0,
+        "metric_name": "MAE",
+        "metric_direction": "lower_is_better",
+        "upstream_tables_used": [
+          "users",
+          "comments"
+        ],
+        "elapsed_seconds": 1.866152286529541
+      }
+    ],
+    "group_statistics": {
+      "sub_critical": {
+        "n_tasks": 5,
+        "mean_delta_cbs": 0.0496170816901233,
+        "std_delta_cbs": 0.0855469983147584,
+        "task_ids": [
+          "rel-f1/results-position",
+          "rel-amazon/review-rating",
+          "rel-stack/post-votes"
+        ],
+        "delta_cbs_values": [
+          0.0007208429971811735,
+          0.0014237096975883996,
+          0.0
+        ]
+      },
+      "super_critical": {
+        "n_tasks": 3,
+        "mean_delta_cbs": 0.018675881662877505,
+        "std_delta_cbs": 0.02672217399857528,
+        "task_ids": [
+          "rel-ratebeer/brewer-dormant",
+          "rel-trial/eligibilities-adult",
+          "rel-trial/eligibilities-child"
+        ],
+        "delta_cbs_values": [
+          0.05646589549262072,
+          -0.00043825050398820046,
+          0.0
+        ]
+      }
+    },
+    "statistical_tests": {
+      "mannwhitney_u": 10.5,
+      "mannwhitney_pvalue": 0.2266777522988932,
+      "test_direction": "H1: sub_critical_delta_cbs > super_critical_delta_cbs",
+      "n_sub_critical": 5,
+      "n_super_critical": 3
+    },
+    "regression_analysis": {
+      "spearman_rho": -0.011976262619132589,
+      "spearman_pvalue": 0.977546654703887,
+      "x_variable": "percolation_deficit (p_c - min_bottleneck_weight)",
+      "y_variable": "delta_cbs (relative metric improvement from CBS)",
+      "n_tasks": 8
+    },
+    "interpretation": "Sub-critical tasks show larger CBS benefit (mean Δ=0.050) vs super-critical tasks (mean Δ=0.019). Spearman ρ=-0.012 between percolation_deficit and Δ_CBS indicates a negative relationship. Mann-Whitne...",
+    "elapsed_total_seconds": 17.25344204902649
+  },
+  "datasets": [
+    {
+      "dataset": "rel-f1__results-position",
+      "examples": [
+        {
+          "input": "{\"raceId\": 330.0, \"driverId\": 206.0, \"constructorId\": 31.0, \"number\": 11.0, \"grid\": 15.0, \"laps\": 76.0, \"milliseconds\": -999.0, \"fastestLap\": -999.0, \"date\": 320716800.0, \"resultId\": 7999}",
+          "output": "12.0",
+          "predict_baseline": "8.4972",
+          "predict_cbs": "10.1209",
+          "metadata_task_type": "regression",
+          "metadata_sub_critical_flag": true,
+          "metadata_percolation_deficit": 0.19479335327414435,
+          "metadata_p_c": 0.2,
+          "metadata_db": "rel-f1",
+          "metadata_n_baseline_features": 9,
+          "metadata_n_cbs_features": 29
+        },
+        {
+          "input": "{\"raceId\": 383.0, \"driverId\": 94.0, \"constructorId\": 31.0, \"number\": 12.0, \"grid\": 3.0, \"laps\": 52.0, \"milliseconds\": -999.0, \"fastestLap\": -999.0, \"date\": 429667200.0, \"resultId\": 9524}",
+          "output": "5.0",
+          "predict_baseline": "5.0659",
+          "predict_cbs": "4.9339",
+          "metadata_task_type": "regression",
+          "metadata_sub_critical_flag": true,
+          "metadata_percolation_deficit": 0.19479335327414435,
+          "metadata_p_c": 0.2,
+          "metadata_db": "rel-f1",
+          "metadata_n_baseline_features": 9,
+          "metadata_n_cbs_features": 29
+        },
+        {
+          "input": "{\"raceId\": 771.0, \"driverId\": 3.0, \"constructorId\": 0.0, \"number\": 1.0, \"grid\": 2.0, \"laps\": 65.0, \"milliseconds\": 5513686.0, \"fastestLap\": 17.0, \"date\": 1179057664.0, \"resultId\": 19325}",
+          "output": "3.0",
+          "predict_baseline": "2.1642",
+          "predict_cbs": "2.3202",
+          "metadata_task_type": "regression",
+          "metadata_sub_critical_flag": true,
+          "metadata_percolation_deficit": 0.19479335327414435,
+          "metadata_p_c": 0.2,
+          "metadata_db": "rel-f1",
+          "metadata_n_baseline_features": 9,
+          "metadata_n_cbs_features": 29
+        }
+      ]
+    },
+    {
+      "dataset": "rel-amazon__review-rating",
+      "examples": [
+        {
+          "input": "{\"review_time\": 1376956800.0, \"customer_id\": 839000.0, \"product_id\": 319573.0, \"verified\": 1.0}",
+          "output": "5.0",
+          "predict_baseline": "4.9873",
+          "predict_cbs": "5.0009",
+          "metadata_task_type": "regression",
+          "metadata_sub_critical_flag": true,
+          "metadata_percolation_deficit": 0.5,
+          "metadata_p_c": 0.5,
+          "metadata_db": "rel-amazon",
+          "metadata_n_baseline_features": 4,
+          "metadata_n_cbs_features": 6
+        },
+        {
+          "input": "{\"review_time\": 1458518400.0, \"customer_id\": 1176084.0, \"product_id\": 266351.0, \"verified\": 1.0}",
+          "output": "5.0",
+          "predict_baseline": "4.9953",
+          "predict_cbs": "5.0040",
+          "metadata_task_type": "regression",
+          "metadata_sub_critical_flag": true,
+          "metadata_percolation_deficit": 0.5,
+          "metadata_p_c": 0.5,
+          "metadata_db": "rel-amazon",
+          "metadata_n_baseline_features": 4,
+          "metadata_n_cbs_features": 6
+        },
+        {
+          "input": "{\"review_time\": 1368748800.0, \"customer_id\": 52387.0, \"product_id\": 305941.0, \"verified\": 1.0}",
+          "output": "3.0",
+          "predict_baseline": "4.1504",
+          "predict_cbs": "4.2078",
+          "metadata_task_type": "regression",
+          "metadata_sub_critical_flag": true,
+          "metadata_percolation_deficit": 0.5,
+          "metadata_p_c": 0.5,
+          "metadata_db": "rel-amazon",
+          "metadata_n_baseline_features": 4,
+          "metadata_n_cbs_features": 6
+        }
+      ]
+    },
+    {
+      "dataset": "rel-stack__post-votes",
+      "examples": [
+        {
+          "input": "{\"OwnerUserId\": 74690.0, \"PostTypeId\": 1.0, \"ParentId\": -999.0, \"OwnerDisplayName\": 20.0, \"ContentLicense\": 2.0, \"CreationDate\": 1592241.0, \"Id\": 313277}",
+          "output": "0.0",
+          "predict_baseline": "0.0000",
+          "predict_cbs": "0.0000",
+          "metadata_task_type": "regression",
+          "metadata_sub_critical_flag": true,
+          "metadata_percolation_deficit": 0.16496200535035083,
+          "metadata_p_c": 0.2,
+          "metadata_db": "rel-stack",
+          "metadata_n_baseline_features": 6,
+          "metadata_n_cbs_features": 19
+        },
+        {
+          "input": "{\"OwnerUserId\": 194124.0, \"PostTypeId\": 1.0, \"ParentId\": -999.0, \"OwnerDisplayName\": 20.0, \"ContentLicense\": 2.0, \"CreationDate\": 1552995.0, \"Id\": 264477}",
+          "output": "0.0",
+          "predict_baseline": "0.0000",
+          "predict_cbs": "0.0000",
+          "metadata_task_type": "regression",
+          "metadata_sub_critical_flag": true,
+          "metadata_percolation_deficit": 0.16496200535035083,
+          "metadata_p_c": 0.2,
+          "metadata_db": "rel-stack",
+          "metadata_n_baseline_features": 6,
+          "metadata_n_cbs_features": 19
+        },
+        {
+          "input": "{\"OwnerUserId\": 127152.0, \"PostTypeId\": 1.0, \"ParentId\": -999.0, \"OwnerDisplayName\": 20.0, \"ContentLicense\": 2.0, \"CreationDate\": 1527416.0, \"Id\": 232657}",
+          "output": "0.0",
+          "predict_baseline": "0.0000",
+          "predict_cbs": "0.0000",
+          "metadata_task_type": "regression",
+          "metadata_sub_critical_flag": true,
+          "metadata_percolation_deficit": 0.16496200535035083,
+          "metadata_p_c": 0.2,
+          "metadata_db": "rel-stack",
+          "metadata_n_baseline_features": 6,
+          "metadata_n_cbs_features": 19
+        }
+      ]
+    }
+  ]
+}

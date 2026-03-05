@@ -1,0 +1,13 @@
+{
+  "id": "exp_id1_it2__claude-sonnet-4-6",
+  "type": "code",
+  "title": "RPC Schema Signal Graph: MI-Based Percolation Scores & Spearman \u03c1 Falsification Test",
+  "summary": "Demonstrates MI-weighted Schema Signal Graph (G_S) percolation analysis for relational database prediction tasks. Loads 50 diverse examples from the rel-f1 Formula 1 driver position dataset (pre-computed MI weights and percolation scores included). Notebook reproduces four key steps: (1) G_S construction using FK edges and mutual-information edge weights, (2) bottleneck path percolation score derivation via maximum spanning tree, (3) HistGradientBoosting 5-fold OOF cross-validation baseline prediction on single-table features, and (4) Spearman \u03c1 falsification test between percolation scores and RelGNN relative gains across all 30 RelBench tasks. Visualization shows MI edge weights bar chart, G_S network graph with sub-critical nodes highlighted, falsification scatter plot (structural p_c vs RelGNN gain), and topology-group mean gain comparison. Runtime ~74s (well within 300s limit). Primary result: Spearman \u03c1=0.451 (inconclusive, |\u03c1|<0.60 threshold).",
+  "original_path": "/ai-inventor/aii_pipeline/runs/run__20260305_034133/3_invention_loop/iter_2/gen_art/exp_id1_it2__claude-sonnet-4-6",
+  "demo_path": "/ai-inventor/aii_pipeline/runs/run__20260305_034133/4_gen_paper_repo/exp_id1_it2__claude-sonnet-4-6",
+  "out_expected_files": {
+    "notebook": "code_demo.ipynb",
+    "mini_data_file": "mini_demo_data.json"
+  },
+  "notebook_path": "/ai-inventor/aii_pipeline/runs/run__20260305_034133/4_gen_paper_repo/exp_id1_it2__claude-sonnet-4-6/method_code_demo.ipynb"
+}
